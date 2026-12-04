@@ -1,0 +1,130 @@
+<h2><%= showWorkNameFullName(@work.id) %></h2>
+<%= form_with(model: rekord, local: true) do |form| %>
+
+  <div class="rek-edit-pannel">
+    <div></div>
+    <label-rekordedday>
+      <%= content_tag(:div, showLabel("rekorded_day_id"), :class => "rowlabel") %>
+    </label-rekordedday>
+    <input-rekordedday>
+      <div class="rowthatday">
+        <% if @rekorded_day.present? %>
+          <%= select_tag("rekorded_day_year", options_for_select(Global::Years, {:selected => @rekorded_day.year}), {:include_blank => true}) %>年
+          <%= select_tag("rekorded_day_month", options_for_select(Global::Months, {:selected => @rekorded_day.month}), {:include_blank => true}) %>月
+          <%= select_tag("rekorded_day_day", options_for_select(Global::Days, {:selected => @rekorded_day.day}), {:include_blank => true}) %>日
+        <% else %>
+          <%= select_tag("rekorded_day_year", options_for_select(Global::Years, {:selected => Time.now.year}), {:include_blank => true}) %>年
+          <%= select_tag("rekorded_day_month", options_for_select(Global::Months, {:selected => Time.now.month}), {:include_blank => true}) %>月
+          <%= select_tag("rekorded_day_day", options_for_select(Global::Days, {:selected => Time.now.day}), {:include_blank => true}) %>日
+        <% end %>
+        <br>わかれば・・・            
+      </div>
+    </input-rekordedday>
+    <div></div>
+
+    <div></div>
+    <label-language>
+      <%= content_tag(:div, showLabel("language"), :class => "rowlabel") %>
+    </label-language>
+    <input-language>
+      <div class="rowinput">
+        <%= form.select :language, options_for_select(Lang.options, {:selected => @rekord.language.presence || selectLang(@work)}), {:include_blank => true} %>
+      </div>
+    </input-language>
+    <div></div>
+    
+    <div></div>
+    <label-superlanguage>
+      <%= content_tag(:div, showLabel("super language"), :class => "rowlabel") %>
+    </label-superlanguage>
+    <input-superlanguage>
+      <div class="rowinput">
+        <%= form.select :super_language, options_for_select(Lang.options, {:selected => @rekord.super_language.presence || selectSuperLang(@work)}), {:include_blank => true} %>
+      </div>
+    </input-superlanguage>
+    <div></div>
+    
+    <div></div>
+    <label-playtime>
+      <%= content_tag(:div, showLabel("play_time"), :class => "rowlabel") %>
+    </label-playtime>
+    <input-playtime>
+      <div class="rowinput">
+        <%= form.number_field :play_time, :value => (@rekord.play_time.presence || 120), :step => 5 %>
+      </div>  
+    </input-playtime>
+    <div></div>
+    
+    <div></div>
+    <label-density>
+      <%= content_tag(:div, showLabel("density"), :class => "rowlabel") %>
+    </label-density>
+    <input-density>
+      <div class="rowinput">
+        <%= form.select :density, options_for_select(Density.options, {:selected => @rekord.density.presence || Density::DR}) %>
+      </div>
+    </input-density>
+    <div></div>
+    
+    <div></div>
+    <label-condition>
+      <%= content_tag(:div, showLabel("condition"), :class => "rowlabel") %>
+    </label-condition>
+    <input-condition>
+      <div class="rowinput">
+        <%= form.select :condition, options_for_select(Condition.options, {:selected => @rekord.condition.presence || Condition::NORMAL}) %>
+      </div>
+    </input-condition>
+    <div></div>
+    
+    <div></div>
+    <label-medium-pulldown>
+      <%= content_tag(:div, showLabel("medium_name"), :class => "rowlabel") %>
+    </label-medium-pulldown>
+    <input-medium-pulldown>
+      <div class="rowinput">
+        <% if @media.present? %>
+          <%= collection_select(:medium, :medium_id, @media, :id, :identity_name, {:selected => @rekord.medium_id, :include_blank => true}) %>
+          こちらが優先
+        <% end %>
+      </div>        
+    </input-medium-pulldown>
+    <div></div>
+
+    <div></div>
+    <label-medium-direct>
+    </label-medium-direct>
+    <input-medium-direct>
+      <div class="rowinput">
+       <%= "仮:" %> <%= form.text_field :temp_medium_name %>
+      </div>
+    </input-medium-direct>
+    <div></div>
+    
+    <div></div>
+    <label-position>
+      <%= content_tag(:div, showLabel("position"), :class => "rowlabel") %>
+    </label-position>
+    <input-position>
+      <div class="rowinput">
+        <%= form.number_field :position, :min => 1, :value => (@rekord.position.presence || 1) %>
+      </div>
+    </input-position>
+    <div></div>
+
+  </div>
+
+  <div class="actions" align="center">
+    <%= form.hidden_field :work_id, :value => @work.id  %>
+    <% if controller.action_name == "new" %>
+      <%= form.submit "入手した", :class => "btn btn-primary" %>
+    <% else %>
+      <%= form.submit "変更する", :class => "btn btn-primary" %>
+    <% end %>
+　
+  </div>
+
+<% end %>
+<div align="center">
+  <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+</div>

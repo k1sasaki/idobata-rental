@@ -1,0 +1,82 @@
+<% if @work.present? %>
+  <h2>入手記録の変更または削除</h2>
+  <h2><%= showWorkNameFullName(@work.id) %></h2>
+<% else %>
+  <h2>入手記録</h2>
+  <%= will_paginate @rekords %>
+<% end %>
+
+<div align="center">
+<table border="1" bordercolor="white">
+  <thead>
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th class="text-center"><%= showLabel("Work") %></th>
+      <th class="text-center"><%= showLabel("MediumName") %></th>
+      <th class="text-center"><%= showLabel("Position") %></th>
+      <th class="text-center"><%= showLabel("Day") %></th>
+      <th class="text-center"><%= showLabel("Language") %></th>
+      <th class="text-center"><%= showLabel("Super language") %></th>
+      <th class="text-center"><%= showLabel("Play time") %></th>
+      <th class="text-center"><%= showLabel("Condition") %></th>
+      <th class="text-center"><%= showLabel("Density") %></th>
+      <th class="text-center"><%= showLabel("Edit") %></th>
+      <th class="text-center"><%= showLabel("Destroy") %></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% @rekords.each do |rekord| %>
+      <% i += 1 %>
+      <%= trOddBGcolor(i)%>
+        <td>
+          <% if @work.present? %>
+            <%= @work.concateName() %>
+            <%= form_tag(rekord_replace_path(:rekord_id => rekord.id), :method => "POST" ) do %>
+              <%= select_tag("work_id", options_for_select(@selectionList, {:selected => rekord.work_id})) %>
+              <%= submit_tag "付替", :class => "btn btn-primary btn-xs" %>
+            <% end %>          
+          <% else %>
+            <%= rekord.aka %>
+          <% end %>
+        </td>
+        <td>
+          <% if rekord.medium_id.present? %>
+            <%= link_to @rekord2MediumName[rekord.id], medium_path(:id => rekord.medium_id) %>
+          <% else %>
+            仮:<%= rekord.temp_medium_name %>
+          <% end %>          
+        </td>
+        <td><%= rekord.position %></td>
+        <td>
+          <%= @rekord2RekordedDay[rekord.id] %>
+        </td>
+        <td><%= Lang.label_for(rekord.language) %></td>
+        <td><%= Lang.label_for(rekord.super_language) %></td>
+        <td><%= showHourMin(rekord.play_time) if rekord.play_time > 0 %></td>
+        <td><%= Condition.label_for(rekord.condition) %></td>
+        <td><%= Density.label_for(rekord.density) %></td>
+        <td><%= link_to showLabel('Edit'), edit_rekord_path(rekord, :work_id => rekord.work_id), :class=> "btn btn-primary btn-xs"  %></td>
+        <td>
+          <% if @work.present? %>
+            <%= link_to showLabel('Destroy'), rekord_path(:id => rekord.id, :work_id => @work.id), 
+                method: :delete, data: { confirm: 'この入手記録を削除しますか?' }, :class=> "btn btn-danger btn-xs"  %>
+          <% else %>
+            <%= link_to showLabel('Destroy'), rekord, 
+                method: :delete, data: { confirm: 'この入手記録を削除しますか?' }, :class=> "btn btn-danger btn-xs"  %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<% if @work.blank? %>
+  <%= will_paginate @rekords %>
+<% end %>
+<br>
+<% if @work.present? %>
+  <div align="center">
+    <%= link_to '戻る', work_path(:id => @work.id), :class => "btn btn-default" %>
+  </div>
+<% end %>
+</div>

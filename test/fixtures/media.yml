@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  identity_name: MyString
+  kind: MyString
+  type: 
+  size: 1
+  bought_day_id: 1
+  storage_site: MyString
+
+two:
+  identity_name: MyString
+  kind: MyString
+  type: 
+  size: 1
+  bought_day_id: 1
+  storage_site: MyString

@@ -1,0 +1,15 @@
+
+<% separator = "" %>  
+<% Casting.each_by_credit_order(workId) do |casting| %>
+  <%# <%= separator %>
+  <% if casting.actor_id.present? %>
+    <%= separator %><%= showActorNameWithLinkTag(casting.actor_id) %>
+  <% else %>
+    <%= separator + casting.temp_actor_name %>
+  <% end %>
+  <% characterName = casting.getTempParName() %>
+  <% if characterName.present? %>
+    <%= "[" + characterName + "]" %>
+  <% end %>
+  <% separator = ", " %>
+<% end %>

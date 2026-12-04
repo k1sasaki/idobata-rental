@@ -1,0 +1,8 @@
+    <div class="field">
+      <%= label_tag showLabel("genres") %>
+      <%= text_area_tag :genres, 
+        getGenresWithSeparator(),
+        :size =>"40x10" %>
+      <br>作品を分類するためのタグ値をあらかじめ登録できます。
+      <br>#で区切って並べてください。上記はサンプルです。
+    </div>

@@ -1,0 +1,242 @@
+// Place all the styles related to the participants controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+
+/* Participant's Show Grid */
+.par-show-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 220px 120px 1fr;
+  grid-template-rows: repeat(10,auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+
+.par-show-pannel > * {
+  /* background-color: #ddd; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.par-show-pannel nav-left{
+  grid-column: 1 / 2;
+  grid-row: 1 / 11;
+}
+
+.par-show-pannel nav-right{
+  grid-column: 5 / 6;
+  grid-row: 1 / 11;
+}
+
+.par-show-pannel label-aka {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.par-show-pannel content-aka {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.par-show-pannel label-role {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.par-show-pannel content-role {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.par-show-pannel label-deceased {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.par-show-pannel content-deceased {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.par-show-pannel reflet {
+  grid-column: 4 / 5;
+  grid-row: 1 / 4;
+}
+
+
+.par-show-pannel label-deathday {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.par-show-pannel content-deathday {
+  grid-column: 3 / 5;
+  grid-row: 4 / 5;
+}
+
+.par-show-pannel label-birthday {
+  grid-column: 2 / 3;
+  grid-row: 5 / 6;
+}
+.par-show-pannel content-birthday {
+  grid-column: 3 / 5;
+  grid-row: 5 / 6;
+}
+
+.par-show-pannel label-realname {
+  grid-column: 2 / 3;
+  grid-row: 6 / 7;
+}
+.par-show-pannel content-realname {
+  grid-column: 3 / 5;
+  grid-row: 6 / 7;
+}
+
+.par-show-pannel label-businessname {
+  grid-column: 2 / 3;
+  grid-row: 7 / 8;
+}
+.par-show-pannel content-businessname {
+  grid-column: 3 / 5;
+  grid-row: 7 / 8;
+}
+
+.par-show-pannel label-desc {
+  grid-column: 2 / 3;
+  grid-row: 8 / 9;
+}
+.par-show-pannel content-desc {
+  grid-column: 3 / 5;
+  grid-row: 8 / 9;
+}
+
+.par-show-pannel label-works {
+  grid-column: 2 / 3;
+  grid-row: 9 / 10;
+}
+.par-show-pannel content-works {
+  grid-column: 3 / 4;
+  grid-row: 9 / 10;
+}
+.par-show-pannel content-works-remain {
+  grid-column: 4 / 5;
+  grid-row: 9 / 10;
+}
+
+.par-show-pannel label-links {
+  grid-column: 2 / 3;
+  grid-row: 10 / 11;
+}
+.par-show-pannel content-links {
+  grid-column: 3 / 4;
+  grid-row: 10 / 11;
+}
+.par-show-pannel content-links-remain {
+  grid-column: 4 / 5;
+  grid-row: 10 / 11;
+}
+
+
+
+
+
+/* Participant's Edit Grid */
+.par-edit-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 340px 1fr;
+  grid-template-rows: repeat(10,auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+
+.par-edit-pannel > * {
+  /* background-color: #ddd; /* Gridの背景色 */
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.par-edit-pannel label-aka {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.par-edit-pannel input-aka {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.par-edit-pannel label-yomi {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.par-edit-pannel input-yomi {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.par-edit-pannel label-role {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.par-edit-pannel input-role {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.par-edit-pannel label-desc {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.par-edit-pannel input-desc {
+  grid-column: 3 / 4;
+  grid-row: 4 / 5;
+}
+
+.par-edit-pannel label-deceased {
+  grid-column: 2 / 3;
+  grid-row: 5 / 6;
+}
+.par-edit-pannel area-deceased {
+  grid-column: 3 / 4;
+  grid-row: 4 / 5;
+}
+
+.par-edit-pannel label-deathday {
+  grid-column: 2 / 3;
+  grid-row: 6 / 7;
+}
+.par-edit-pannel input-deathday {
+  grid-column: 3 / 4;
+  grid-row: 6 / 7;
+}
+
+.par-edit-pannel label-birthday {
+  grid-column: 2 / 3;
+  grid-row: 7 / 8;
+}
+.par-edit-pannel input-birthday {
+  grid-column: 3 / 4;
+  grid-row: 7 / 8;
+}
+
+.par-edit-pannel label-realname {
+  grid-column: 2 / 3;
+  grid-row: 8 / 9;
+}
+.par-edit-pannel input-realname {
+  grid-column: 3 / 4;
+  grid-row: 8 / 9;
+}
+
+.par-edit-pannel label-businessname {
+  grid-column: 2 / 3;
+  grid-row: 9 / 10;
+}
+.par-edit-pannel input-businessname {
+  grid-column: 3 / 4;
+  grid-row: 9 / 10;
+}
+
+.par-edit-pannel label-workname {
+  grid-column: 2 / 3;
+  grid-row: 10 / 11;
+}
+.par-edit-pannel content-workname {
+  grid-column: 3 / 4;
+  grid-row: 10 / 11;
+}

@@ -1,0 +1,62 @@
+<h2>媒体一覧</h2>
+<%= link_to '単品登録', new_medium_path, :class => "btn btn-default" %> <%= link_to '一括入庫', order_media_path, :class => "btn btn-default" %>
+<div align="center"><%= will_paginate @works %>
+  <table border="1" bordercolor="white">
+    <thead>
+      <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+        <th class="text-center">Nr</th>
+        <th min-width="100px" class="text-center">
+          識別番号
+          <%= form_tag(pointAt_media_path, :method => 'GET') do %>
+            <%= select_tag :brand, options_for_select(@recordedBrands), {:include_blank => true} %>
+            <br><%= submit_tag "末尾へ" %>
+            (採番支援・セルビデオは対象外)
+          <% end %>
+        </th>
+        <th min-width="200px" class="text-center">種類</th>
+        <th min-width="200px" class="text-center">タイプ</th>
+        <th min-width="200px" class="text-center">容量(GB)</th>
+        <th min-width="200px" class="text-center">入庫日</th>
+        <th min-width="200px" class="text-center">収納場所</th>
+        <th colspan="3" class="text-center">媒体情報</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% i = 0 %>
+      <% @media.each do |medium| %>
+        <% i += 1 %>
+        <% if @highlightId.present? && medium.id == @highlightId %>
+          <tr class="highlight-fade">
+        <% else %>
+          <%= trOddBGcolor(i) %>
+        <% end %>
+          <td><%= @media.offset + i %></td>
+          <td><%= medium.identity_name %></td>
+          <td><%= MediumKind.label_for(medium.medium_kind) %></td>
+          <td><%= MediumType.label_for(medium.medium_type) %></td>
+          <td><%= medium.size %></td>
+          <td>
+            <% if medium.bought_day_id.present? && medium.bought_day_id != 0 %>
+              <%= Thatday.find(medium.bought_day_id).getThatday() %>
+            <% else %>
+              <%= medium.created_at.strftime("%Y-%m-%d") %>
+            <% end %>
+          </td>
+          <td><%= medium.storage_site %></td>
+          <td><%= link_to '照会', medium, :class => "btn btn-default btn-xs"  %></td>
+          <td><%= link_to '編集', edit_medium_path(medium), :class => "btn btn-primary btn-xs"  %></td>
+          <td>
+            <% if @rekords.where(:medium_id => medium.id).size > 0 %>
+            <% else %>
+              <%= link_to '削除', medium, method: :delete, data: { confirm: 'この媒体を削除しますか?' }, :class => "btn btn-danger btn-xs"  %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <%= will_paginate @works %>
+</div>
+<%= link_to '単品登録', new_medium_path, :class => "btn btn-default" %> <%= link_to '一括入庫', order_media_path, :class => "btn btn-default" %>
+

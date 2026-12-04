@@ -1,0 +1,117 @@
+<h2>出演者の取込み</h2>
+<h2><%= @work.concateName() %></h2>
+
+<div class="link-element">
+  <div class="link-element-order-header">
+  </div>
+  <div class="link-element-direct-header">
+    <%= "作品名(直接入力優先)" %>
+  </div>
+  <div class="link-element-content-header">
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<%= form_tag(casting_select_work_path(:casting_id => 0, :work_id => @work.id), :method => 'POST') do %>
+  <div class="link-element">
+    <div class="link-element-order">
+      <div class="element-order" align="center">
+      </div>
+    </div>
+    <div class="link-element-direct">
+      <div class="element-direct">
+        <%= text_field_tag :temp_work_name, "", :size => 23 %>
+        <%= submit_tag "^", :class => "btn btn-info btn-xs" %>        
+      </div>
+    </div>
+    <div class="link-element-content">
+      <div class="element-content">
+        <%= submit_tag "%", :class => "btn btn-info btn-xs" %>        
+      </div>
+    </div>
+
+    <div class="link-element-order-filler">
+      <div class="element-order">
+      </div>
+    </div>
+    <div class="link-element-content-filler">
+      <div class="element-content-filler">
+      </div>
+    </div>
+    <div class="link-element-command1">
+      <div class="element-command">
+        <%= submit_tag "選択", :class => "btn btn-primary btn-sm" %>
+      </div>
+    </div>
+    <div class="link-element-pulldown">
+      <div class="element-pulldown">
+        <% if @pointedWorkId.present? %>
+          <%= select_tag("selected_work_id", options_for_select(@selectionList, {:selected => @pointedWorkId})) %>
+        <% else %>
+          <%= select_tag("selected_work_id", options_for_select(@selectionList)) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+<%= "作品名は直接指定できますが、頭出しして選ぶこともできます。" %>
+<%= "頭出ししたいときは、直接入力に先頭文字列を入れて「^」を押します。" %>
+<%= "うまくいかないときは「%」押すと先頭でなくても探します" %>
+<br>
+<br>
+<div align="center"><%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %></div>
+
+<% if @selectedWork.present? %>
+  <%= form_tag(casting_copy_path(:casting_id => 0, :work_id => @work.id), :method => 'POST') do %>
+    <h4>取込む出演者</h4>
+    <div class="confirm-board">
+      <liked>
+        <h4>「<%= @selectedWork.concateName() %>」に出演している、</h4>
+        <div class="board-area">
+          <dl><dt>
+            <% i = 0 %>
+            <% @castingList.each do |casting| %>
+              <dd>
+                <%= check_box_tag "castingIds[" + casting.id.to_s + "]", "true" %>
+                <%= casting.getActorNameBoth() %>
+                [<%= casting.getCharacterName() %>]
+              </dd>
+              <% i += 1 %>
+            <% end %>
+          </dt></dl>
+        </div>
+      </liked>
+      <command>
+        <div align="center">
+          <%= submit_tag "取込む", :class => "btn btn-primary btn-sm" %>
+          <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default btn-sm"  %>
+        </div>
+      </command>
+    </div>    
+
+    <h4>追加済み出演者</h4>
+    <div class="confirm-board">
+      <liked>
+        <div class="board-area">
+          <ul>
+            <% i = 0 %>
+            <% Casting.each_by_credit_order(@work.id) do |casting| %>
+              <% i += 1 %>
+              <li>
+                <% if casting.actor_id.present? && casting.actor_id != 0 %>
+                  <%= actorName = @actor2Aka[casting.actor_id] %>
+                <% else %>
+                  <%= casting.temp_actor_name.to_s + "...(未登録)" %>
+                <% end %>
+              </li>
+            <% end %>
+            <% if i == 0 %>
+              <%= "(なし)"  %>
+            <% end %>
+          </ul>
+        </div>
+      </liked>
+    </div>    
+  <% end %>
+<% end %>

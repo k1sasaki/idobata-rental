@@ -1,0 +1,37 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  aka: MyString
+  role: MyString
+  desc: MyText
+  deceased: false
+  birth_day_id: 1
+  death_day_id: 1
+  real_name_id: 1
+  business_name_id: 1
+  work_id: 1
+  actor_id: 1
+  character_id: 1
+  director_id: 1
+  producer_id: 1
+  distributor_id: 1
+  author_id: 1
+  player_id: 1
+
+two:
+  aka: MyString
+  role: MyString
+  desc: MyText
+  deceased: false
+  birth_day_id: 1
+  death_day_id: 1
+  real_name_id: 1
+  business_name_id: 1
+  work_id: 1
+  actor_id: 1
+  character_id: 1
+  director_id: 1
+  producer_id: 1
+  distributor_id: 1
+  author_id: 1
+  player_id: 1

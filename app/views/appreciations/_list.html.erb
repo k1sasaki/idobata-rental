@@ -1,0 +1,65 @@
+<% @appreciation.present? ? onlyShow = true : onlyShow = false %>
+
+<div align="center">
+<table border="1" bordercolor="white">
+  <thead align="center">
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th class="text-center"><%= "記録Id" %></th>
+      <th class="text-center"><%= showLabel("Work") %></th>
+      <th class="text-center"><%= showLabel("User") %></th>
+      <th class="text-center"><%= showLabel("Means") %></th>
+      <th class="text-center"><%= showLabel("Saw day") %></th>
+      <th class="text-center"><%= showLabel("Evaluation") %></th>
+      <th class="text-center"><%= showLabel("Memo") %></th>
+      <% if !onlyShow %>
+        <th class="text-center"><%= showLabel('Edit') %></th>
+        <th class="text-center"><%= showLabel('Destroy') %></th>
+      <% end %>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% @appreciations.each do |appreciation| %>
+      <% i += 1 %>
+      <%= trOddBGcolor(i) %>
+        <td><%= appreciation.id %></td>
+        <td><%= link_to showWorkNameAkaSub(appreciation.work_id), work_path(:id => appreciation.work_id) %></td>
+        <td>
+          <% if appreciation.user_id.present? %>
+            <%= showUserName(appreciation.user_id) %>
+          <% else %>
+            <%= "***" %>
+          <% end %>
+        </td>
+        <td><%= Means.label_for(appreciation.means) %></td>
+        <td><%= showThatday(appreciation.saw_day_id) %></td>
+        <td><%= Eval.label_for(appreciation.evaluation) %></td>
+        <td><%= appreciation.memo %></td>
+        <% if !onlyShow %>
+          <td>
+            <% if (amIfamiliar? && (appreciation.user_id == session[:amIfamiliar].to_i)) || amIowner? %>
+            <%= link_to showLabel("Edit"), edit_appreciation_path(appreciation, :work_id => appreciation.work_id), :class=> "btn btn-primary btn-xs" %>
+            <% end %>
+          </td>
+          <td>
+            <% if (amIfamiliar? && (appreciation.user_id == session[:amIfamiliar].to_i)) || amIowner? %>
+              <% if @work.present? %>
+                  <%= link_to showLabel('Destroy'), appreciation_path(:id => appreciation.id, :work_id => @work.id), 
+                      method: :delete, data: { confirm: 'この記録を削除しますか?' }, :class=> "btn btn-danger btn-xs" %>
+              <% elsif @user.present? %>
+                  <%= link_to showLabel('Destroy'), appreciation_path(:id => appreciation.id, :user_id => @user.id), 
+                      method: :delete, data: { confirm: 'この記録を削除しますか?' }, :class=> "btn btn-danger btn-xs" %>
+              <% else %>
+                <%= link_to showLabel('Destroy'), appreciation, 
+                    method: :delete, data: { confirm: 'この記録を削除しますか?' }, :class=> "btn btn-danger btn-xs" %>
+              <% end %>
+            <% end %>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<br>
+</div>

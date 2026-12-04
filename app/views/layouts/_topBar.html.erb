@@ -1,0 +1,121 @@
+
+<nav class="navbar navbar-inverse">
+	<div class="container-fluid">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbarEexample7">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href=root_path>
+				<%= link_to image_tag("oldProjector.jpg", {:width => "50", :height => "50"}), root_path %>
+			</a>
+		</div>
+		
+		<div class="collapse navbar-collapse" id="navbarEexample7">
+			<ul class="nav navbar-nav">
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+						作品 <b class="caret"></b>
+					</a>
+					<ul class="dropdown-menu">
+						<li><%= link_to "個票", home_works_path %></li>
+						<li><%= link_to "一覧表", works_path %></li>
+					</ul>
+				</li>
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+						人物 <b class="caret"></b>
+					</a>
+					<ul class="dropdown-menu">
+						<li><%= link_to "個票", home_participants_path %></li>
+						<li><%= link_to "一覧表", participants_path %></li>
+					</ul>
+				</li>
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+						並び順 <b class="caret"></b>
+					</a>
+					<ul class="dropdown-menu">
+						<li><%= showSetRecomm(Recommend::ALPHABETICAL) %></li>
+						<li><%= showSetRecomm(Recommend::TOUCHED) %></li>
+						<li><%= showSetRecomm(Recommend::ID) %></li>
+					</ul>
+				</li>
+
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+						ヘルプ <b class="caret"></b>
+					</a>
+					<ul class="dropdown-menu">
+						<% if amIowner? %>
+							<li><%= link_to "ログアウト", logout_path %></li>
+							<li><%= link_to "オーナー情報の変更", edit_vault_path(0) %></li>
+						<% elsif amIfamiliar? %>
+							<%# 以前はここが無く、ファミリアは一見さんに戻るすべが無かった %>
+							<li><%= link_to "ログアウト", logout_path %></li>
+						<% elsif !isSignedIn?  %>
+							<li><%= link_to "サインイン", login_path %></li>
+						<% else %>
+							<li><%= link_to "ログイン", login_path %></li>
+						<% end %>
+						<% if amIfamiliar? %>
+							<li>
+								<%= link_to "鑑賞記録一覧", appreciations_path(:user_id => session[:amIfamiliar].to_i) %>
+							</li>
+						<% end %>
+						<li class="divider"></li>
+						<li><%= link_to "歩きかた", guide_path %></li>
+						<li><%= link_to "追加・変更のしかた", howto_path %></li>
+						<li class="divider"></li>
+						<li>
+							<%= link_to TheTitle + "について", '#', data: { confirm: AboutMessage } %>
+						</li>
+					</ul>
+				</li>
+
+				<% if amIowner? %>
+					<li class="dropdown">
+						<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+							裏メニュー <b class="caret"></b>
+						</a>
+						<ul class="dropdown-menu">
+							<li><%= link_to "作品+出演者をダウンロード", grant_works_path %></li>
+							<li><%= link_to "媒体保守", media_path %></li>
+							<li><%= link_to "登場人物リスト", characters_path %></li>
+							<li><%= link_to "ナイスなセリフ一覧", character_list_words_path(0) %></li>
+							<li><%= link_to "鑑賞記録リスト", appreciations_path %></li>
+							<li><%= link_to "入手記録リスト", rekords_path %></li>
+							<li><%= link_to "俳優リスト", actors_path %></li>
+							<li><%= link_to "関連リンクリスト", relativelinks_path %></li>
+							<li><%= link_to "日付リスト", thatdays_path %></li>
+							<li><%= link_to "ユーザリスト", users_path %></li>
+							<li class="divider"></li>
+							<li><%= link_to "セッション破棄する", resetSession_path, data: { confirm: '本当にセッションを破棄しますか?' } %></li>
+							<li class="divider"></li>
+							<%# オーナー権を手放す操作。元祖オーナー(Vault)かファミリア経由の
+							    OWNERかで、消す対象が違う(Vaultか自分のkindか)ので分ける。
+							    どちらも最後の一人なら拒否されるようコントローラ側でガード済み %>
+							<% if session[:amIowner].present? %>
+								<li><%= link_to 'オーナー権を手放す', vault_path(0), method: :delete, data: { confirm: '本当にオーナー権を手放しますか?他にオーナーがいない場合は手放せません。' } %></li>
+							<% elsif amIfamiliar? %>
+								<li><%= link_to 'オーナー権を手放す', demote_self_users_path, method: :patch, data: { confirm: '本当にオーナー権を手放しますか?他にオーナーがいない場合は手放せません。' } %></li>
+							<% end %>
+						</ul>
+					</li>
+				<% end %>	
+			</ul>
+			<p class="navbar-text navbar-right">
+				<%# isSignedIn?/showOwnerName()はVaultの持ち主名を返すだけで、
+				    今ログインしている本人を表すものではないため、ここでは
+				    amIowner?/amIfamiliar?で実際の本人の名前を出す %>
+				<% if amIowner? %>
+					<a href="#" class="navbar-link">こんにちは<%= showOwnerName() %>さん</a>
+				<% elsif amIfamiliar? %>
+					<a href="#" class="navbar-link">こんにちは<%= showUserName(session[:amIfamiliar].to_i) %>さん</a>
+				<% end %>
+			</p>
+		</div>
+	</div>
+</nav>

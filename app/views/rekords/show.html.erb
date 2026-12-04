@@ -1,0 +1,34 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Position:</strong>
+  <%= @rekord.position %>
+</p>
+
+<p>
+  <strong>Language:</strong>
+  <%= @rekord.language %>
+</p>
+
+<p>
+  <strong>Super language:</strong>
+  <%= @rekord.super_language %>
+</p>
+
+<p>
+  <strong>Play time:</strong>
+  <%= @rekord.play_time %>
+</p>
+
+<p>
+  <strong>Density:</strong>
+  <%= @rekord.density %>
+</p>
+
+<p>
+  <strong>Work:</strong>
+  <%= @rekord.work_id %>
+</p>
+
+<%= link_to 'Edit', edit_rekord_path(@rekord) %> |
+<%= link_to 'Back', rekords_path %>

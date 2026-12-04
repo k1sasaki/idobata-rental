@@ -1,0 +1,21 @@
+<% if @participant.actor_id.present? && @participant.actor_id != 0 %>
+  <% workNames = Casting.getWorkNameListByActor(@participant.actor_id) %>
+  <% if workNames.size > 0  %>
+    <ul>
+      <% workNames.each do |name, id| %>
+        <li>
+          <% if (id.to_s)[0..0] == "#" %>
+            <% castingId = (id.to_s)[1..(id.size-1)].to_i  %>
+            <%= link_to name, work_handover_path(:work_id => 0, :casting_id => castingId, :name => name.split(/</)[0], :participant_id => @participant.id), 
+                  method: :GET, data: { confirm: 'この作品を登録しますか?' } %>          
+          <% else %>
+            <%= content_tag(:a, name, :href => work_path(id)) %> 
+          <% end %>
+        </li>  
+      <% end %>
+    </ul>
+  <% else %>
+  <% end %>
+<% else %>
+<% end %>
+

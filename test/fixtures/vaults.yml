@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  owner_name: MyString
+  pincode: MyString
+  start_date: 2020-11-02 19:43:16
+  recently_use_date: 2020-11-02 19:43:16
+
+two:
+  owner_name: MyString
+  pincode: MyString
+  start_date: 2020-11-02 19:43:16
+  recently_use_date: 2020-11-02 19:43:16

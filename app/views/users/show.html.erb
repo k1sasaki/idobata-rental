@@ -1,0 +1,44 @@
+<h2>ユーザ照会</h2>
+<div align="center">
+  <table>
+    <tr>
+      <td class="text-right">
+        種類
+      </td>
+      <td>
+        <%= Userkind.label_for(@user.kind) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        名前
+      </td>
+      <td>
+        <%= @user.name %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        パスワード
+      </td>
+      <td>
+        <%= @user.pincode %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        前回利用日時      
+      </td>
+      <td>
+        <%= @user.recently_use_date.strftime("%Y/%m/%d %H:%M:%S") %>      
+      </td>
+    </tr>
+  </table>
+
+  <%= link_to '編集', edit_user_path(@user), :class => "btn btn-primary" %>
+  <%= link_to '一覧へ', users_path, :class => "btn btn-default"  %>
+</div>
+
+
+
+

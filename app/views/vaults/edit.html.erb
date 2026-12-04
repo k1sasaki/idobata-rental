@@ -1,0 +1,28 @@
+<h1>オーナー情報の変更</h1>
+<div align="right">
+  利用開始日:<%= @vault.start_date.strftime("%Y年%m月%d日 %H:%M:%S") %><br>
+  最後に変更した日:<%= @vault.recently_use_date.strftime("%Y年%m月%d日 %H:%M:%S") %>
+</div>
+<%= form_tag(vault_path, :method => 'PUT') do %>
+  <div class="field">
+    <%= label_tag showLabel("owner_name") %>
+    <%= text_field_tag :owner_name %>
+  </div>
+  <div class="field">
+    <%= label_tag "新" + showLabel("pincode") %>
+    <%= text_field_tag :pincode %>
+  </div>
+  <div class="field">
+    確認用<br />
+    <%= label_tag showLabel("pincode") %>
+    <%= text_field_tag :pincode_confirm %>
+  </div>
+  <br>
+  <%= render "setGenres" %>
+  <div class="actions">
+    <%= submit_tag "変更", :value => "edit", :class => "btn btn-primary" %>
+  </div>
+<% end %>
+<div align="center">
+  <%= link_to 'キャンセル', root_path, :class => "btn btn-default" %>
+</div>

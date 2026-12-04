@@ -1,0 +1,33 @@
+<h2>関連リンク</h2>
+
+<table border="1" bordercolor="white">
+  <thead>
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th class="text-center">リンクId</th>
+      <th class="text-center"><%= showLabel("Work") %></th>
+      <th class="text-center"><%= "人物" %></th>
+      <th class="text-center"><%= "並び" %></th>
+      <th class="text-center"><%= "そこは" %></th>
+      <th class="text-center"><%= "URL" %></th>
+      <th class="text-center"><%= "イメージ" %></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% @relativelinks.each do |relativelink| %>
+      <% i += 1 %>    
+      <%= trOddBGcolor(i)%>
+        <td><%= relativelink.id %></td>
+        <td><%= showWorkName(relativelink.work_id) %></td>
+        <td><%= showParticipantName(relativelink.participant_id) %></td>
+        <td><%= relativelink.order %></td>
+        <td><%= relativelink.name %></td>
+        <td><%= content_tag(:a, relativelink.url, :href => relativelink.url) %> </td>
+        <td><%= (tag(:img, {:src => relativelink.url, :class => "thumbreflet"})) if relativelink.name == REFLET %> </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>

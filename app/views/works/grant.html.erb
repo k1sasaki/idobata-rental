@@ -1,0 +1,76 @@
+<h2>作品＋出演者のダウンロードイメージ</h2>
+<div align="right">以下をcsv形式で <%= link_to "ダウンロードする", grant_works_path(format: :csv), :class => "btn btn-default" %></div>
+<br>
+<table border="1" bordercolor="white">
+  <thead>
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th class="text-center">
+        項番(作品)
+      </th>    
+      <th class="text-center">
+        項番(出演)
+      </th>    
+      <th class="text-center">
+        <%= showLabel("Id") %>
+      </th>
+      <th min-width="100px" class="text-center">
+        <%= showLabel("Aka") %>
+      </th>
+      <th class="text-center"><%= showLabel("Sub title") %></th>
+      <th class="text-center"><%= showLabel("Is japanese") %></th>
+      <th class="text-center"><%= showLabel("Original title") %></th>
+      <th class="text-center"><%= showLabel("Identifier") %></th>
+      <th min-width="100px" class="text-center">
+        <%= showLabel("series_name") %>
+      </th>
+      <th min-width="100px" class="text-center">
+        <%= showLabel("tags") %>
+      </th>
+      <th class="text-center">
+        <%= showLabel("medium_name") %>
+      </th>
+      <th min-width="100px" class="text-center" >
+        <%= "出演者[役名]" %>
+      </th>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% oldWorkId = nil %>
+    <% work_nr = 0 %>
+    <% actor_nr =  0 %>
+    <% @works.each do |work| %>
+      <% i += 1 %>
+      <% if oldWorkId != work.id %>
+        <% work_nr += 1 %>
+        <% oldWorkId = work.id %>
+        <% actor_nr = 0 %>
+      <% end %>
+      <% if work.actor_id.present? || work.temp_actor_name.present? %>
+        <% actor_nr += 1 %>
+      <% end %>
+      <%= trOddBGcolor(i)%>
+        <td><%= work_nr %></td>
+        <td><%= actor_nr %></td>
+        <td><%= work.id %></td>
+        <td><%= work.aka %></td>
+        <td><%= work.sub_title %></td>
+        <td><%= showBoolean(work.is_japanese) %></td>
+        <td><%= work.original_title %></td>
+        <td><%= work.identifier %></td>
+        <td><%= (work.series_name.to_s + "#" + work.series_serial.to_s) if work.series_name.present? %></td>
+        <td><%= showAbbr(work.tags, 10) %></td>
+        <td><%= @work2MediumName[work.id] %></td>        
+        <td>
+          <%= @actor2Aka[work.actor_id] %><%= work.temp_actor_name %>
+          <%= ("[" + @character2Name[work.character_id] + "]") if @character2Name[work.character_id].present? %>
+        </td>        
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+
+

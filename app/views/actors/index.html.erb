@@ -1,0 +1,28 @@
+<h2>俳優-作品-役名・・・俳優名辞書順</h2>
+<div align="center">
+<%= will_paginate @extentedCastings %>
+  <table border="1" bordercolor="white">
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th class="text-center"><%= "人物名" %></th>
+      <th class="text-center"><%= "仮登録人物名" %></th>
+      <th class="text-center"><%= "作品名 ()は仮登録作品" %></th>
+      <th class="text-center"><%= "役名" %></th>
+    </tr>
+
+    <% i = 0 %>
+    <% @extentedCastings.each do |casting| %>
+      <% i += 1 %>    
+      <%= trOddBGcolor(i)%>
+        <td><%= casting.actor_name %></td>
+        <td><%= ("(" + casting.temp_actor_name.to_s + ")") if casting.temp_actor_name.present? %></td>
+        <td>
+          <%= casting.aka.to_s + casting.sub_title.to_s %>
+          <%= ("(" + casting.temp_work_name.to_s + ")") if casting.temp_work_name.present? %>
+        </td>
+        <td><%= casting.temp_part_name %></td>
+      </tr>
+    <% end %>
+  </table>
+<%= will_paginate @extentedCastings %>
+</div>
+

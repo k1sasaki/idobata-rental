@@ -1,0 +1,96 @@
+<h2><%= @work.concateName() %></h2>
+
+<%= "注意。変更・削除できるのは1行だけです。一度に複数行の変更・削除はできません" %><br>
+
+  <div class="link-element">
+    <div class="link-element-order-header">
+      <%= "順序" %>
+    </div>
+    <div class="link-element-direct-header">
+      <%= "出演者名(一覧優先)" %>
+    </div>
+    <div class="link-element-content-header">
+      <%= "配役名" %>
+    </div>
+    <div class="link-element-command-header">
+    </div>
+  </div>
+
+  <div class="par-casting-pannel">
+    <% i = 0 %>
+    <% @castings.each do |casting| %>
+      <%= form_tag(casting_path(:id => casting.id), :method => 'PUT') do %>
+        <div class="element-list">
+          <div class="row">
+            <div class="link-element">
+              <div class="link-element-order">
+                <div class="element-order">
+                  <% i += 1 %>
+                  <% credit_order = "credit_order" + i.to_s %>
+                  <%= number_field_tag credit_order, casting.credit_order, :size=> ORDER_NUMBER_WIDTH, :min => 1, :form => 'bulk' %>
+                </div>
+              </div>
+              <div class="link-element-direct">
+                <div class="element-direct">
+                  <%= text_field_tag :temp_actor_name, casting.temp_actor_name, :size => 23 %>
+                  <%= hidden_field_tag :work_id, @work.id %>
+                  <%# use casting.id %>
+                  <%= submit_tag "^", :class => "btn btn-info btn-xs" %>        
+                </div>
+              </div>
+              <div class="link-element-content">
+                <div class="element-content">
+                  <%= text_field_tag :character_name, Character.find(casting.character_id).temp_part_name, :size => 40 %>
+                </div>
+              </div>
+
+              <div class="link-element-order-filler">
+                <div class="element-order">
+                  <%= "*" if casting.id == @tagetCastingId %>
+                </div>
+              </div>
+              <div class="link-element-pulldown">
+                <div class="element-pulldown">
+                  <% if casting.actor_id.present? %>
+                    <% participantId = Participant.where(:actor_id => Actor.find(casting.actor_id)).first.id %>
+                    <%= collection_select(:participant, "participant_id", @participants, :id, :aka, {:selected => participantId, :include_blank => true}) %>
+                  <% elsif @pointedParticipantId.present? && (casting.id == @tagetCastingId) %> 
+                    <%= collection_select(:participant, "participant_id", @participants, :id, :aka, {:selected => @pointedParticipantId, :include_blank => true}) %>
+                  <% else %>  
+                    <%= collection_select(:participant, "participant_id", @participants, :id, :aka, {:include_blank => true}) %>
+                  <% end %>  
+                </div>
+              </div>
+              <div class="link-element-content-filler">
+              </div>
+              <div class="link-element-command1">
+                <div class="element-command">
+                  <%= submit_tag "変更", :class => "btn btn-primary btn-sm" %>
+                </div>
+              </div>
+              <div class="link-element-command2">
+                <div class="element-command">
+                  <%= link_to '取消', casting_path(:id => casting.id), 
+                    method: :delete, data: { confirm: 'この作品への出演を取消しますか?' }, :class => "btn btn-danger btn-sm" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+  <%= form_tag(bulk_castings_path(:work_id => @work.id), :method => 'PUT', :id => 'bulk') do %>
+    順序は<br>
+    <%= submit_tag "一括変更", :class => "btn btn-primary btn-sm" %>
+  <% end %>
+  
+<br />
+<%= "一覧に人物が現れないときは、直接入力して人物を仮登録できます。" %>
+<%= "わからないときは「不明」でもよいでしょう" %>
+<br />
+<br />
+<%= "仮登録を有効にするには、一覧のプルダウンで空白を選んでください" %>
+<br /><br />
+<div align="center"><%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %></div>
+

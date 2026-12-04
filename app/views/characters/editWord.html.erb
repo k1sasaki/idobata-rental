@@ -1,0 +1,21 @@
+<h2>ナイスなセリフの編集</h2>
+<div align="center">
+  <h4>
+    <%= @character.temp_part_name %>のこのセリフを編集する
+  </h4>
+  <br>
+</div>
+
+<%= form_tag(character_update_word_path(:character_id => @character.id, :displacement => @displacement), :method => 'POST') do %>
+  <table border="1" bordercolor="white">
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th />
+      <th class="text-center">作品名</th>
+      <th class="text-center">状況</th>
+      <th class="text-center">セリフ</th>
+      <th colspan="2"></th>
+    </tr>  
+
+    <%= render :partial => "niftyWordList", locals: {character: @character, locked: true, displacement: @displacement} %>
+  </table>
+<% end %>

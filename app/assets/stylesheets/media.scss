@@ -1,0 +1,12 @@
+// Place all the styles related to the media controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+// 頭出しで着地した行を一時的に目立たせて、その後自然に消す
+.highlight-fade {
+  animation: highlightFadeOut 3s ease-out forwards;
+}
+@keyframes highlightFadeOut {
+  0%   { background-color: #fff3a0; }
+  100% { background-color: transparent; }
+}

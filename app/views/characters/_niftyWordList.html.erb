@@ -1,0 +1,57 @@
+<%# <%= render 'niftyWordList', character: @character, locked: true|false, displacement: |n %>
+
+  <% if character.nifty_words.present? %>  
+    <% i = 0 %><%# 0オリジンの相対位置として使う %>
+    <% character.getNiftyWordList.each do |sentence| %>
+      <% if sentence.present? && sentence[:word].present? %>
+        <% if displacement.present? && displacement == i %>
+          <tr bgcolor="aquamarine">
+            <td><%= i + 1 %></td>
+            <td>
+              <%= select_tag(:work_name, options_for_select(@workInfos, {:selected => @sentenceHash[:work_name]}), {:include_blank => true}) %>
+            </td>
+            <td>
+              <%= text_area_tag :context, @sentenceHash[:context], size: "40x5" %>
+            </td>
+            <td>
+              <%= text_area_tag :word, @sentenceHash[:word], size: "30x5" %>
+            </td>
+            <td>
+              <%= submit_tag "編集", :class => "btn btn-primary btn-xs" %>
+            </td>
+            <td>
+              <%= link_to 'キャンセル', character_path(:id => character.id), :class => "btn btn-default btn-xs" %>
+            </td>
+          </tr>
+
+        <% else %>
+          <%= trOddBGcolor(i)%>
+            <td><%= i + 1 %></td>
+            <td><%= showWorkNameByIdWithTag(sentence[:work_name]) %></td>
+            <td><%= sentence[:context] %></td>
+            <td><%= sentence[:word] %></td>
+            <% if locked %>
+              <td colspan="2" />
+            <% else %>
+              <td><%= link_to showLabel('Edit'), character_edit_word_path(:character_id => character.id, :displacement => i), 
+                :class => "btn btn-primary btn-xs" %></td>
+              <td>
+                <% firstWord = showAbbr(sentence[:word], 15) %>
+                <%= link_to showLabel('Destroy'), character_delete_word_path(:character_id => character.id, :displacement => i, :firstWord => firstWord), 
+                    method: :delete, data: { confirm: 'この' + (i + 1).to_s + '番目のセリフ「' + firstWord + '」を削除しますか?' }, :class => "btn btn-danger btn-xs" %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      <% end %>
+      <% i += 1 %><%# 無効なものも数えないと、ゴミが残っていたとき位置が狂う %>
+    <% end %>
+  <% else %>
+    <tr>
+      <td></td>
+      <td></td>
+      <td>(まだ、書き留められたものはありません)</td>
+      <td colspan="2"></th>
+    </tr>  
+  <% end %>
+  

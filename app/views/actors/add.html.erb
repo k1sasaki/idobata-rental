@@ -1,0 +1,89 @@
+<h2>出演作品の追加</h2>
+<h2><%= @participant.aka %></h2>
+
+
+<div class="link-element">
+  <div class="link-element-order-header">
+    <%= "順序" %>
+  </div>
+  <div class="link-element-direct-header">
+    <%= "作品名(直接入力優先)" %>
+  </div>
+  <div class="link-element-content-header">
+    <%= "配役名" %>
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<%= form_tag(actor_register_path(:actor_id => @actor.id), :method => 'POST') do %>
+  <div class="link-element">
+    <div class="link-element-order">
+      <div class="element-order" align="center">
+        <%= number_field_tag :work_order, "", :size=> ORDER_NUMBER_WIDTH, :min => 1 %>
+      </div>
+    </div>
+    <div class="link-element-direct">
+      <div class="element-direct">
+        <%= text_field_tag :temp_work_name, "", :size => 23 %>
+        <%= submit_tag "^", :class => "btn btn-info btn-xs" %>        
+      </div>
+    </div>
+    <div class="link-element-content">
+      <div class="element-content">
+        <%= text_field_tag :character_name, "", :size => 40 %>
+      </div>
+    </div>
+
+    <div class="link-element-order-filler">
+      <div class="element-order">
+      </div>
+    </div>
+    <div class="link-element-content-filler">
+      <div class="element-content-filler">
+      </div>
+    </div>
+    <div class="link-element-command1">
+      <div class="element-command">
+        <%= hidden_field_tag :participant_id, @participant.id %>
+        <%= submit_tag "追加", :class => "btn btn-primary btn-sm" %>
+      </div>
+    </div>
+    <div class="link-element-pulldown">
+      <div class="element-pulldown">
+        <% if @pointedWorkId.present? %> 
+          <%= select_tag("work_id", options_for_select(@selectionList, {:selected => @pointedWorkId})) %>
+        <% else %>
+          <%= select_tag("work_id", options_for_select(@selectionList)) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+<%= "一覧に作品が現れないときは、直接入力した作品を仮登録できます。" %>
+<%= "プルダウンを頭出ししたいときは、直接入力に先頭文字列を入れて「^」を押します" %>
+<br>
+<br>
+<div align="center"><%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %></div>
+
+<h4>登録済み作品</h4>
+<div class="confirm-board">
+  <liked>
+    <div class="board-area">
+      <ul>
+        <% if @registeredList.size > 0 %>
+          <% @registeredList.each do |regWork| %>
+            <li>
+              <%= regWork[0] %>
+            </li>
+          <% end %>
+        <% else %>
+          <%= "(なし)" %>
+        <% end %>
+      </ul>
+    </div>
+  </liked>
+</div>    
+
+
+

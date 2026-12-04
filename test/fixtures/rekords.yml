@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  position: 1
+  language: MyString
+  super_language: MyString
+  play_time: 1
+  density: MyString
+  work_id: 1
+
+two:
+  position: 1
+  language: MyString
+  super_language: MyString
+  play_time: 1
+  density: MyString
+  work_id: 1

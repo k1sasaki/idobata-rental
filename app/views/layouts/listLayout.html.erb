@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= TheTitle %></title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+  <body>
+    <%= render 'layouts/topBar' %>
+      <div align="center">
+        <span id="notice"><%= notice %></span>
+        <span id="alert"><%= alert %></span>
+      </div>
+    <div class="container">
+      <div class="row">
+          <div class="mx-auto">      
+              <%= yield %>
+          </div>
+      </div>
+    </div>
+    <%= render 'layouts/footer' %>
+    <%= render 'layouts/debugLine' %>
+  </body>
+</html>

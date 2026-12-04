@@ -1,0 +1,54 @@
+// Place all the styles related to the appreciations controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+/* Appreciation's Edit Grid */
+.app-edit-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 340px 1fr;
+  grid-template-rows: repeat(4,auto);
+}
+
+.app-edit-pannel > * {
+  /* background-color: #ddd; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.app-edit-pannel label-means {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.app-edit-pannel input-means {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.app-edit-pannel label-sawday {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.app-edit-pannel input-sawday {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.app-edit-pannel label-evaluation {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.app-edit-pannel input-evaluation {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.app-edit-pannel label-memo {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.app-edit-pannel input-memo {
+  grid-column: 3 / 4;
+  grid-row: 4 / 5;
+}
+

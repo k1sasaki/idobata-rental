@@ -1,0 +1,62 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Id:</strong>
+  <%= @thatday.id %>
+</p>
+<p>
+  <strong>Created_at:</strong>
+  <%= @thatday.created_at.strftime("%Y/%m/%d %H:%M:%S") %>
+</p>
+<p>
+  <strong>Updated_at:</strong>
+  <%= @thatday.updated_at.strftime("%Y/%m/%d %H:%M:%S") %>
+</p>
+
+
+<p>
+  <strong>Certainly:</strong>
+  <%= @thatday.certainly %>
+</p>
+
+<p>
+  <strong>Use:</strong>
+  <%= @thatday.use %>
+</p>
+
+<p>
+  <strong>Exact day:</strong>
+  <%= @thatday.exact_day %>
+</p>
+
+<p>
+  <strong>Year:</strong>
+  <%= @thatday.year %>
+</p>
+
+<p>
+  <strong>Month:</strong>
+  <%= @thatday.month %>
+</p>
+
+<p>
+  <strong>Day:</strong>
+  <%= @thatday.day %>
+</p>
+
+<p>
+  <strong>Years ago:</strong>
+  <%= @thatday.years_ago %>
+</p>
+
+<p>
+  <strong>Based day:</strong>
+  <%= @thatday.based_day_id %>
+</p>
+
+<p>
+  <strong>Generation:</strong>
+  <%= @thatday.generation %>
+</p>
+
+<%= link_to 'Back', thatdays_path %>

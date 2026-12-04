@@ -1,0 +1,78 @@
+<h2>媒体登録・編集</h2>
+<div align="center">
+<%= form_with(model: medium, local: true) do |form| %>
+  <table>
+    <tr>
+      <td class="text-right">
+        識別番号
+      </td>
+      <td>
+        <%= form.text_field :identity_name %> 推奨は数桁の文字列と3桁程度の数値。ex:Maxell010
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        種類
+      </td>
+      <td>
+        <%= form.select :medium_kind, options_for_select(MediumKind.options, {:selected => medium.medium_kind.presence || MediumKind::RECORDED}) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        タイプ
+      </td>
+      <td>
+        <%= form.select :medium_type, options_for_select(MediumType.options, {:selected => medium.medium_type.presence || MediumType::BR}) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        容量
+      </td>
+      <td>
+        <%= form.number_field :size %>GB
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        入庫日
+      </td>
+      <td>
+        <% if @bought_day.present? %>
+          <%= select_tag("bought_day_year", options_for_select(Global::Years, {:selected => @bought_day.year}), {:include_blank => true}) %>年
+          <%= select_tag("bought_day_month", options_for_select(Global::Months, {:selected => @bought_day.month}), {:include_blank => true}) %>月
+          <%= select_tag("bought_day_day", options_for_select(Global::Days, {:selected => @bought_day.day}), {:include_blank => true}) %>日
+        <% elsif medium.created_at.present? %>
+          <%= select_tag("bought_day_year", options_for_select(Global::Years, {:selected => medium.created_at.year}), {:include_blank => true}) %>年
+          <%= select_tag("bought_day_month", options_for_select(Global::Months, {:selected => medium.created_at.month}), {:include_blank => true}) %>月
+          <%= select_tag("bought_day_day", options_for_select(Global::Days, {:selected => medium.created_at.day}), {:include_blank => true}) %>日
+        <% else %>
+          <%= select_tag("bought_day_year", options_for_select(Global::Years, {:selected => Time.now.year}), {:include_blank => true}) %>年
+          <%= select_tag("bought_day_month", options_for_select(Global::Months, {:selected => Time.now.month}), {:include_blank => true}) %>月
+          <%= select_tag("bought_day_day", options_for_select(Global::Days, {:selected => Time.now.day}), {:include_blank => true}) %>日
+        <% end %>
+        <br>わかれば・・・            
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        収納場所
+      </td>
+      <td>
+        <%= form.text_area:storage_site %>
+      </td>
+    </tr>
+  </table>
+  <div class="actions">
+    <%= form.submit "登録", :class => "btn btn-primary" %>
+    <%= link_to 'キャンセル', media_path, :class => "btn btn-default"  %>
+  </div>
+<% end %>
+</div>
+
+
+
+
+    
+

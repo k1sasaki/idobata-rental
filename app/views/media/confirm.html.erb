@@ -1,0 +1,53 @@
+<h2>媒体一括登録の確認</h2>
+<div align="center">
+  <table>
+    <tr>
+      <td class="text-right">
+        媒体識別
+      </td>
+      <td>
+        <%= session[:prevParams][:ident_prefix] %>
+        <%= session[:prevParams][:ident_from] %>〜
+        <%= session[:prevParams][:ident_to] %>の
+        <%= number = session[:prevParams][:ident_to].to_i - session[:prevParams][:ident_from].to_i + 1 %>枚を
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        種類
+      </td>
+      <td>
+        <%= MediumKind.label_for(session[:prevParams][:medium_kind]) %> 
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        タイプ
+      </td>
+      <td>
+        <%= MediumType.label_for(session[:prevParams][:medium_type]) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        容量
+      </td>
+      <td>
+        <%= session[:prevParams][:size] %>GB
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        入庫日
+      </td>
+      <td>
+        <%= session[:prevParams][:bought_day_year] %>年
+        <%= session[:prevParams][:bought_day_month] %>月
+        <%= session[:prevParams][:bought_day_day] %>日
+      </td>
+    </tr>
+  </table>
+<%= link_to '登録', purchase_media_path(), :method => "POST", :class => "btn btn-primary" %> 
+<%= link_to 'キャンセル', media_path, :class => "btn btn-default" %>
+</div>
+

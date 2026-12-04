@@ -1,0 +1,24 @@
+<div align="center">
+  <h4>
+  <%= @work.concateName() %>で
+  </h4>
+  <h4>
+  <%= @character.temp_part_name %>はこう言いました。
+  </h4>
+
+  <%= form_with(model: character, local: true) do |form| %>
+    <div class="field">
+      <%= hidden_field_tag :work_id, @work.id %>
+      <%= form.text_area :nifty_words, :size =>"80x5" %>
+    </div>
+    <div class="actions">
+      <%= form.submit "書留める・書直す", :class => "btn btn-primary" %>
+      <%= link_to 'キャンセル', work_path(@work.id), :class => "btn btn-default"  %>      
+    </div>
+  <% end %>
+  <br>
+  こんな風に書いてください<br>
+  <%= "#{SEPARATOR_SENTENCE}話したこと・・・・・・#{SEPARATOR_CONTEXT}どんな場面で誰々に・・・" %>
+  <br />
+  <%= "繰り返し・・・" %>
+</div>

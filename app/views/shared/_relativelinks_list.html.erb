@@ -1,0 +1,9 @@
+  <% if @relativelinks.size > 0  %>
+    <ul>
+      <% @relativelinks.order(order: "ASC").order(id: "ASC").each do |link| %>
+        <li>
+          <%= content_tag(:a, link.name, :href => link.url) %> 
+        </li>  
+      <% end %>
+    </ul>
+  <% end %>

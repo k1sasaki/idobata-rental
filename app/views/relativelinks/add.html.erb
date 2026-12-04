@@ -1,0 +1,96 @@
+<h2>リンクの追加</h2>
+<h2><%= @work.concateName() if @work.present? %><%= @participant.aka if @participant.present? %></h2>
+
+<div class="link-element">
+  <div class="link-element-order-header">
+    <%= "順序" %>
+  </div>
+  <div class="link-element-direct-header">
+    <%= "これは(入力優先)" %>
+  </div>
+  <div class="link-element-content-header">
+    <%= "URL" %>
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<%= form_tag(relativelink_register_path(:relativelink_id => 0), :method => 'POST') do %>
+  <div class="link-element">
+    <div class="link-element-order">
+      <div class="element-order">
+        <%= number_field_tag :order, "", :size=> ORDER_NUMBER_WIDTH, :min => 1 %>
+      </div>
+    </div>
+    <div class="link-element-direct">
+      <div class="element-direct">
+        <%= text_field_tag :name, "", :size=>"25" %>
+      </div>
+    </div>
+    <div class="link-element-content">
+      <div class="element-content">
+        <%= text_field_tag :url, "", :size=>"40" %>
+      </div>
+    </div>
+
+    <div class="link-element-order-filler">
+      <div class="element-order">
+      </div>
+    </div>
+
+    <div class="link-element-pulldown">
+      <div class="element-pulldown">
+        <%= select_tag("selected_name", options_for_select(Global::LinkMeanings)) %>
+      </div>
+    </div>
+    <div class="link-element-content-filler">
+      <%= "リフレット画像リンクは、" + REFLET + "で" %>
+    </div>
+
+    <div class="link-element-command1">
+      <div class="element-command">
+        <% if @work.present? %>
+          <%= hidden_field_tag :work_id, @work.id %>
+          <%= hidden_field_tag :participant_id, "" %>
+        <% else %>
+          <%= hidden_field_tag :participant_id, @participant.id %>
+          <%= hidden_field_tag :work_id, "" %>
+        <% end %>
+        <%= submit_tag "追加", :class => "btn btn-primary btn-sm" %>
+      </div>
+    </div>
+    <div class="link-element-command2">
+      <div class="element-command">
+      </div>
+    </div>
+
+  </div>
+
+<% end %>
+
+<br />
+<div align="center">
+  <% if @work.present? %>
+    <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+  <% else %>
+    <%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %>
+  <% end %>
+</div>
+<h4>登録済みリンク</h4>
+<div class="confirm-board">
+  <liked>
+    <div class="board-area">
+      <ul>
+        <% if @relativelinks.size > 0 %>
+          <% @relativelinks.each do |relativelink| %>
+            <li>
+              <%= relativelink.name + " (" + relativelink.url + ")" %>
+            </li>
+          <% end %>
+        <% else %>
+          <%= "(なし)" %>
+        <% end %>
+      </ul>
+    </div>
+  </liked>
+</div>    

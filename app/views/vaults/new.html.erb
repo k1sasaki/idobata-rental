@@ -1,0 +1,85 @@
+<h1>ログイン</h1>
+
+<div class="row">
+  <div class="col-sm-4">
+    <h3>オーナーとして</h3>
+
+    <% if @vault.present? %> <%# ログイン %>
+
+      <%= form_tag(vaults_path, :method => 'POST') do %>
+        <div class="field">
+          <%= label_tag @vault.owner_name + "さんですね" %>
+        </div>
+        <div class="field">
+          <%= label_tag showLabel("pincode") + "を入力してください" %>
+          <%= text_field_tag :pincode %>
+        </div>
+        <br>
+        <div class="actions">
+          <%= submit_tag "ログイン", :value => "login", :class => "btn btn-primary" %>
+        </div>
+      <% end %>
+
+      <% if isHereServer? %>
+        <hr>
+        <strong>別人で強制ログインします</strong>
+        <%= form_tag(vaults_path, :method => 'POST') do %>
+          <div class="field">
+            <%= label_tag showLabel("username") + "を入力してください" %>
+            <%= text_field_tag :user_name %>
+          </div>
+          <div class="field">
+            <%= label_tag showLabel("pincode") + "を入力してください" %>
+            <%= text_field_tag :pincode %>
+          </div>
+          <br>
+          <div class="actions">
+            <%= submit_tag "ログイン", :value => "invade", :class => "btn btn-danger" %>
+          </div>
+        <% end %>
+      <% end %>
+
+    <% else %><%# サインイン %>
+
+      <p>まだ誰もサインインしていません。最初のオーナーとしてサインインします。</p>
+
+      <%= form_tag(vaults_path, :method => 'POST') do %>
+        <div class="field">
+          <%= label_tag showLabel("owner_name") %>
+          <%= text_field_tag :owner_name, @ownerName %>
+        </div>
+        <div class="field">
+          <%= label_tag showLabel("pincode") %>
+          <%= text_field_tag :pincode %>
+        </div>
+        <div class="field">
+          確認用<br />
+          <%= label_tag showLabel("pincode") %>
+          <%= text_field_tag :pincode_confirm %>
+        </div>
+        <br>
+        <%= render "setGenres" %>
+        <div class="actions">
+          <%= submit_tag "サインイン", :value => "signin", :class => "btn btn-primary" %>
+        </div>
+      <% end %>
+
+    <% end %>
+  </div>
+
+  <div class="col-sm-4">
+    <%= render "users/familiarLoginForm", workId: (@familiarWorkId || 0) %>
+  </div>
+
+  <div class="col-sm-4">
+    <h3>一見さん</h3>
+    <p>
+      ログインしなくても、作品の一覧や詳細はいつでも自由に見られます。
+    </p>
+    <%= link_to 'このまま見る', root_path, :class => "btn btn-default" %>
+
+    <hr>
+
+    <%= render "users/familiarSignupForm", workId: (@familiarWorkId || 0) %>
+  </div>
+</div>

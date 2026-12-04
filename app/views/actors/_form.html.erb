@@ -1,0 +1,92 @@
+<h2><%= @participant.aka %></h2>
+
+<div class="link-element">
+  <div class="link-element-order-header">
+    <%= "順序" %>
+  </div>
+  <div class="link-element-direct-header">
+    <%= "作品名(一覧優先)" %>
+  </div>
+  <div class="link-element-content-header">
+    <%= "配役名" %>
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<div class="par-casting-pannel">
+  <% i = 0 %>
+  <% @castings.each do |casting| %>
+    <%= form_tag(actor_path(:id => @actor.id), :method => 'PUT') do %>
+      <div class="element-list">
+        <div class="row">
+          <div class="link-element">
+            <div class="link-element-order">
+              <div class="element-order" align="center">
+                <% i += 1 %>
+                <% work_order = "work_order" + i.to_s %>
+                <%= number_field_tag work_order, casting.work_order, :size=> ORDER_NUMBER_WIDTH, :min => 0, :form => 'bulk' %>
+              </div>
+            </div>
+            <div class="link-element-direct">
+              <div class="element-direct">
+                <%= text_field_tag :temp_work_name, casting.temp_work_name, :size => 25 %>
+              </div>
+            </div>
+            <div class="link-element-content">
+              <div class="element-content">
+                <%= text_field_tag :character_name, Character.find(casting.character_id).temp_part_name, :size => 40 %>
+              </div>
+            </div>
+
+            <div class="link-element-order-filler">
+              <div class="element-order">
+              </div>
+            </div>
+            <div class="link-element-content-filler">
+            </div>
+            <div class="link-element-command1">
+              <div class="element-command">
+                <%= hidden_field_tag :participant_id, @participant.id %>
+                <%= hidden_field_tag :casting_id, casting.id %>
+                <%= submit_tag "変更", :class => "btn btn-primary btn-sm" %>
+              </div>
+            </div>
+            <div class="link-element-command2">
+              <div class="element-command">
+                <%= link_to '取消', actor_path(:id => @actor.id, :participant_id => @participant.id, :casting_id => casting.id), 
+                  method: :delete, data: { confirm: 'この作品への出演を取消しますか?' }, :class => "btn btn-danger btn-sm" %>
+              </div>
+            </div>
+            <div class="link-element-pulldown">
+              <div class="element-pulldown">
+                <%= select_tag("work_id", options_for_select(@selectionList, {:selected => casting.work_id}), {:include_blank => true}) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <% end %>
+  <% end %>
+</div>
+<%= form_tag(bulk_actors_path(:actor_id => @actor.id, :participant_id => @participant.id), :method => 'PUT', :id => 'bulk') do %>
+  <div class="link-element">
+    <div class="link-element-filler">
+      <%= radio_button_tag 'orderBy', 'keep', true, :form => 'bulk' %>:順序を維持する 
+      <%= radio_button_tag 'orderBy', 'released', :form => 'bulk' %>:公開日順とする 
+      <%= radio_button_tag 'orderBy', 'reset', :form => 'bulk' %>:リセットする
+    </div>
+  </div>
+  順序の
+  <%= submit_tag "一括変更", :class => "btn btn-primary btn-sm" %>
+<% end %>
+<br />
+<%= "一覧に作品が現れないときは、直接入力して作品を仮登録できます" %>
+<br />
+<%= "仮登録を有効にするには、一覧のプルダウンで空白を選んでください" %>
+
+<br /><br />
+<div align="center"><%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %></div>
+
+

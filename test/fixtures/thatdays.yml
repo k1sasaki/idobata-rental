@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  certainly: MyString
+  use: MyString
+  exact_day: 2020-10-19
+  year: 1
+  month: 1
+  day: 1
+  years_ago: 1
+  based_day_id: 1
+  generation: 1
+
+two:
+  certainly: MyString
+  use: MyString
+  exact_day: 2020-10-19
+  year: 1
+  month: 1
+  day: 1
+  years_ago: 1
+  based_day_id: 1
+  generation: 1

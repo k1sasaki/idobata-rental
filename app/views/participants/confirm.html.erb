@@ -1,0 +1,92 @@
+<h2>同名人物の確認</h2>
+
+<div class="confirm-board">
+  <leadings>
+    <div class="board-pannel">
+      <% if @work.present? %>
+        <font size="+1">
+         「<%= showWorkNameFullName(@work.id) %>」
+        </font>
+        に出演していた
+      <% else %>
+        その
+      <% end %>
+      <font size="+1">
+        「<%= @paramName %>」
+      </font>
+      は、この人かもしれません・・・
+    </div>  
+  </leadings>
+
+  <matched-header>
+    <div class="conpact-list">
+      <div>同一名</div>
+      <div>この人ですか?</div>
+    </div>
+  </matched-header>
+
+  <matched>
+    <div class="board-content">
+      <% if @matchedNames.size == 0 %>
+        <%= "ありません!" %>
+      <% else %>
+        <div class="conpact-list">
+          <% @matchedNames.each do |name, id| %>
+            <div><%= name %></div>
+            <div>  
+              <% if @participant.present? && (@participant.id == id ) %>
+                <%= '***' %>  
+              <% else %>
+                <%= link_to 'はい', participant_path(id) %>  
+              <% end %>
+            </div>
+          <% end %>
+        </div>          
+      <% end %>
+    </div>  
+  </matched>
+
+  <liked-header>
+    <div class="conpact-list">
+      <div>類似名</div>
+      <div>この人ですか?</div>
+    </div>
+  </liked-header>
+
+  <liked>
+    <div class="board-area">
+      
+        <% if @likedNames.size == 0 %>
+            <%= "該当なし!" %>
+        <% else %>
+          <div class="conpact-list">
+            <% @likedNames.each do |name, id| %>
+                <div><%= name %></div>  
+                <div><%= link_to 'はい', participant_path(id) %></div>  
+            <% end %>
+          </div>
+        <% end %>
+    </div>  
+  </liked>
+
+  <command>
+    
+    <div align="center">
+      <% if @work.present? %>
+        <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+      <% else %>
+        <%= link_to 'キャンセル', home_works_path, :class => "btn btn-default" %>
+      <% end %>
+      <% if @casting.present? %>
+        <%= link_to '新たに作る', participant_handover_path(:participant_id => 0, :name => @paramName, :casting_id => @casting.id, :work_id => @work.id), :class => "btn btn-default"  %>
+      <% elsif @participant.present? %>
+        <%= link_to '編集に戻る', edit_participant_path(:id => @participant.id, :name => @paramName), :class => "btn btn-default"  %>
+      <% else %>
+        <%= link_to '追加に戻る', new_participant_path(:participant_id => 0, :name => @paramName), :class => "btn btn-default"  %>
+      <% end %>  
+    </div>
+  </command>
+</div>
+
+
+

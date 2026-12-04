@@ -1,0 +1,110 @@
+
+<h2>日付一覧</h2>
+<div align="center">
+  <%= will_paginate @thatdays if @thatdays.present? %>
+  <table border="1" bordercolor="white">
+    <thead>
+      <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+        <th class="text-center">Nr</th>
+        <th class="text-center">日付Id</th>
+        <th class="text-center">精度</th>
+        <th class="text-center">用途</th>
+        <th class="text-center">日付(EXACTLY)</th>
+        <th class="text-center">年</th>
+        <th class="text-center">月</th>
+        <th class="text-center">日</th>
+        <th class="text-center">基準日の参照</th>
+        <th class="text-center">利用クラス</th>
+        <th class="text-center">そのId</th>
+        <th class="text-center">利用者名</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% i = 0 %>
+      <% @thatdays.each do |thatday| %>
+        <% theRecord = thatday.getPreloadedReferedRecord() %>
+        <% i += 1 %>
+        <%= trOddBGcolor(i)%>
+          <td><%= i %></td>
+          <td><%= thatday.id %></td>
+          <td><%= thatday.certainly %></td>
+          <td><%= Useday.label_for(thatday.use) %></td>
+          <td><%= thatday.exact_day %></td>
+          <td><%= thatday.year %></td>
+          <td><%= thatday.month %></td>
+          <td><%= thatday.day %></td>
+          <td><%= thatday.based_day_id %></td>
+          <td>
+            <%= theRecord.class.to_s %>
+          </td>
+          <td>
+            <%= theRecord.id.to_s if theRecord.present? %>
+          </td>
+          <td><%= getNominee(theRecord) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <%= will_paginate @thatdays if @thatdays.present? %>
+</div>
+浮遊:<%= @floatingDays.length %>件
+<% if @floatingDays.length > 0 %>
+  <h2>浮遊日付一覧</h2>
+  <div align="center">
+  <table border="1" bordercolor="white">
+    <thead>
+      <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+        <th class="text-center">Nr</th>
+        <th class="text-center">日付Id</th>
+        <th class="text-center">生成日</th>
+        <th class="text-center">変更日</th>
+        <th class="text-center">精度</th>
+        <th class="text-center">用途</th>
+        <th class="text-center">日付(EXACTLY)</th>
+        <th class="text-center">年</th>
+        <th class="text-center">月</th>
+        <th class="text-center">日</th>
+        <th class="text-center">基準日の参照</th>
+        <th class="text-center">利用クラス</th>
+        <th class="text-center">そのId</th>
+        <th class="text-center">利用者名</th>
+        <th colspan="2" class="text-center"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% i = 0 %>
+      <% @floatingDays.each do |thatday| %>
+      <% theRecord = thatday.getPreloadedReferedRecord() %>
+        <% i += 1 %>
+        <%= trOddBGcolor(i)%>
+          <td><%= i %></td>
+          <td><%= thatday.id %></td>
+          <td><%= thatday.created_at.strftime("%Y/%m/%d %H:%M:%S") %></td>
+          <td><%= thatday.updated_at.strftime("%Y/%m/%d %H:%M:%S") %></td>
+          <td><%= thatday.certainly %></td>
+          <td><%= Useday.label_for(thatday.use) %></td>
+          <td><%= thatday.exact_day %></td>
+          <td><%= thatday.year %></td>
+          <td><%= thatday.month %></td>
+          <td><%= thatday.day %></td>
+          <td><%= thatday.based_day_id %></td>
+          <td>
+            <%= theRecord.class.to_s %>
+          </td>
+          <td>
+            <%= theRecord.id.to_s if theRecord.present? %>
+          </td>
+          <td><%= getNominee(theRecord) %></td>
+          <td><%= link_to '照会', thatday, :class=> "btn btn-default btn-xs" %></td>
+          <td><%= link_to '削除', thatday, method: :delete, data: { confirm: 'この浮遊日付を、削除しますか?' }, :class=> "btn btn-danger btn-xs" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  浮遊:<%= @floatingDays.length %>件
+<% end %>
+
+

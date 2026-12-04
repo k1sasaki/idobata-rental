@@ -1,0 +1,25 @@
+<% if @work.present? %>
+  <h2>鑑賞記録の変更または削除</h2>
+  <h2><%= showWorkNameFullName(@work.id) %></h2>
+<% elsif @user.present? %>
+  <h2><%= @user.name %>さんの鑑賞記録</h2>
+<% else %>
+  <h2>鑑賞記録</h2>
+<% end %>
+<div align="right">  
+  <% if !@work.present? %>
+    <%= link_to "年代", appreciations_path(:select => GENERATION) %>・
+    <%= link_to "年のみ", appreciations_path(:select => YEAR_ONLY) %>・
+    <%= link_to "年月のみ", appreciations_path(:select => YEAR_MONTH) %>・
+    <%= link_to "日付まで", appreciations_path(:select => EXACTLY) %>
+  <% end %>
+</div>
+<br />
+<%= render 'list' %>
+<div align="center">
+  <% if @work.present? %>
+    <%= link_to '戻る', work_path(:id => @work.id), :class => "btn btn-default" %>
+  <% else %>
+    <%= link_to '初めから', root_path, :class => "btn btn-default" %>
+  <% end %>
+</div>

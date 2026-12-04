@@ -1,0 +1,96 @@
+<h2>媒体一括登録</h2>
+<div align="center">
+<%= form_tag(confirm_media_path, :method => 'POST') do %>
+  <table>
+    <tr>
+      <td class="text-right">
+        識別名
+      </td>
+      <td>
+        <% if session[:prevParams].blank?  %>
+          <%= text_field_tag :ident_prefix %>
+        <% else %>
+          <%= text_field_tag :ident_prefix, session[:prevParams][:ident_prefix] %>
+        <% end %> 
+        数桁の文字列。ex:Maxell
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        開始番号
+      </td>
+      <td>
+        <% if session[:prevParams].blank?  %>
+          <%= number_field_tag :ident_from %>
+        <% else %>
+          <%= number_field_tag :ident_from, session[:prevParams][:ident_from] %>
+        <% end %> 
+        最大3桁。ex:001
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        終了番号
+      </td>
+      <td>
+        <% if session[:prevParams].blank?  %>
+          <%= number_field_tag :ident_to %>
+        <% else %>
+          <%= number_field_tag :ident_to, session[:prevParams][:ident_to] %>
+        <% end %>
+        最大3桁。ex:010
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        種類
+      </td>
+      <td>
+        <%= select_tag :medium_kind, options_for_select(MediumKind.options, {:selected => MediumKind::RECORDED}) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        タイプ
+      </td>
+      <td>
+        <%= select_tag :medium_type, options_for_select(MediumType.options, {:selected => MediumType::BR}) %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        容量
+      </td>
+      <td>
+        <% if session[:prevParams].blank?  %>
+          <%= number_field_tag :size %>GB
+        <% else %>
+          <%= number_field_tag :size, session[:prevParams][:size] %>GB
+        <% end %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        入庫日
+      </td>
+      <td>
+        <% if session[:prevParams].blank?  %>
+          <%= select_tag("bought_day_year", options_for_select(Global::Years, {:selected => Time.now.year}), {:include_blank => true}) %>年
+          <%= select_tag("bought_day_month", options_for_select(Global::Months, {:selected => Time.now.month}), {:include_blank => true}) %>月
+          <%= select_tag("bought_day_day", options_for_select(Global::Days, {:selected => Time.now.day}), {:include_blank => true}) %>日
+        <% else %>
+          <%= select_tag("bought_day_year", options_for_select(Global::Years, {:selected => session[:prevParams][:bought_day_year]}), {:include_blank => true}) %>年
+          <%= select_tag("bought_day_month", options_for_select(Global::Months, {:selected => session[:prevParams][:bought_day_month]}), {:include_blank => true}) %>月
+          <%= select_tag("bought_day_day", options_for_select(Global::Days, {:selected => session[:prevParams][:bought_day_day]}), {:include_blank => true}) %>日
+        <% end %>
+        <br>わかれば・・・            
+      </td>
+    </tr>
+  </table>
+  <div class="actions">
+    <%= hidden_field_tag :storage_site %>
+    <%= submit_tag "登録", :class => "btn btn-primary" %> <%= link_to 'キャンセル', media_path, :class => "btn btn-default" %>
+  </div>
+<% end %>
+
+</div>

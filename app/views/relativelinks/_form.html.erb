@@ -1,0 +1,95 @@
+<h2><%= @work.concateName() if @work.present? %><%= @participant.aka if @participant.present? %></h2>
+
+<div class="link-element">
+  <div class="link-element-order-header">
+    <%= "順序" %>
+  </div>
+  <div class="link-element-direct-header">
+    <%= "これは(入力優先)" %>
+  </div>
+  <div class="link-element-content-header">
+    <%= "URL" %>
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<% i = 0 %>
+<% @relativelinks.order(order: "ASC").order(id: "ASC").each do |relativelink| %>
+  <%= form_tag(relativelink_path(:id => relativelink.id), :method => 'PUT') do %>
+    <div class="element-list">
+      <div class="row">
+        <div class="link-element">
+          <div class="link-element-order">
+            <div class="element-order">
+              <% i += 1 %>
+              <% order = "order" + i.to_s %>
+              <%= number_field_tag order, relativelink.order, :size=> ORDER_NUMBER_WIDTH, :min => 1, :form =>"bulk" %>
+            </div>
+          </div>
+          <div class="link-element-direct">
+            <div class="element-direct">
+              <%= text_field_tag :name, relativelink.name, :size=>"23" %>
+            </div>  
+          </div>
+          <div class="link-element-content">
+            <div class="element-content">
+              <%= text_field_tag :url, relativelink.url, :size=>"40" %>
+            </div>  
+          </div>
+
+          <div class="link-element-order-filler">
+            <div class="element-order">
+            </div>
+          </div>
+          <div class="link-element-pulldown">
+            <div class="element-pulldown">
+              <%= select_tag("selected_name", options_for_select(Global::LinkMeanings, {:selected => relativelink.name}), {:include_blank => true}) %>
+            </div>
+          </div>
+          <div class="link-element-content-filler">
+          </div>
+
+          <div class="link-element-command1">
+            <div class="element-command">
+              <%= submit_tag "変更", :class => "btn btn-primary btn-sm" %>
+            </div>
+          </div>
+          <div class="link-element-command2">
+            <div class="element-command">
+              <%= link_to '取消', relativelink_path(:id => relativelink.id), 
+                method: :delete, data: { confirm: 'このリンクを取消しますか?' }, :class => "btn btn-danger btn-sm" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <% end %>
+<% end %>
+<% if @work.present? %>
+  <%# <%= form_tag(url_for(bulk_relativelinks_url(:work_id => @work.id)), :method => 'POST', :id => 'term') do %>
+  <%= form_tag(bulk_relativelinks_path(:work_id => @work.id), :method => 'POST', :id => 'bulk') do %>  
+    順序は<br>
+    <%= submit_tag "一括変更", :class => "btn btn-primary btn-sm" %>
+  <% end %>
+  <br />
+  <%= "一覧のプルダウンを有効にするには、直接入力を空白にしてください" %>
+  <br />
+  <br />
+  <div align="center">
+    <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+  </div>
+<% else %>
+  <%= form_tag(url_for(bulk_relativelinks_url(:participant_id => @participant.id)), :method => 'POST', :id => 'bulk') do %>
+    順序は<br>
+    <%= submit_tag "一括変更", :class => "btn btn-primary btn-sm" %>
+  <% end %>
+  <br />
+  <%= "一覧のプルダウンを有効にするには、直接入力を空白にしてください" %>
+  <br />
+  <br />
+  <div align="center">
+    <%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %>
+  </div>
+<% end %>

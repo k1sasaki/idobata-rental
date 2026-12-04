@@ -1,0 +1,260 @@
+// Place all the styles related to the works controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+/* 後で移動 */
+/* Renewal Work's Show Grid */
+.wor-show-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 220px 120px 1fr;
+  grid-template-rows: repeat(12,auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+
+.wor-show-pannel > * {
+  /* background-color: lightcyan; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.wor-show-pannel nav-left{
+  grid-column: 1 / 2;
+  grid-row: 1 / 13;
+}
+
+.wor-show-pannel saw-rec {
+  grid-column: 2 / 5;
+  grid-row: 1 / 2;
+  margin-left: 100px;
+  margin-bottom: 5px;
+}
+
+.wor-show-pannel label-aka {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.wor-show-pannel content-aka {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.wor-show-pannel label-subtitle {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.wor-show-pannel content-subtitle {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.wor-show-pannel label-isjapanese {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.wor-show-pannel content-isjapanese {
+  grid-column: 3 / 4;
+  grid-row: 4 / 5;
+}
+
+.wor-show-pannel label-orignaltitle {
+  grid-column: 2 / 3;
+  grid-row: 5 / 6;
+}
+.wor-show-pannel content-orignaltitle {
+  grid-column: 3 / 5;
+  grid-row: 5 / 6;
+}
+
+.wor-show-pannel label-identifier {
+  grid-column: 2 / 3;
+  grid-row: 6 / 7;
+}
+.wor-show-pannel content-identifier {
+  grid-column: 3 / 5;
+  grid-row: 6 / 7;
+}
+
+.wor-show-pannel label-series {
+  grid-column: 2 / 3;
+    grid-row: 7 / 8;
+}
+.wor-show-pannel content-series {
+  grid-column: 3 / 5;
+    grid-row: 7 / 8;
+}
+
+.wor-show-pannel label-releasedate {
+  grid-column: 2 / 3;
+  grid-row: 8 / 9;
+}
+.wor-show-pannel content-releasedate {
+  grid-column: 3 / 5;
+  grid-row: 8 / 9;
+}
+
+.wor-show-pannel label-tags {
+  grid-column: 2 / 3;
+  grid-row: 9 / 10;
+}
+.wor-show-pannel content-tags {
+  grid-column: 3 / 5;
+  grid-row: 9 / 10;
+}
+
+.wor-show-pannel label-participants {
+  grid-column: 2 / 3;
+  grid-row: 10 / 11;
+}
+.wor-show-pannel content-participants {
+  grid-column: 3 / 4;
+  grid-row: 10 / 11;
+}
+.wor-show-pannel content-participants-remain {
+  grid-column: 4 / 5;
+  grid-row: 10 / 11;
+}
+
+.wor-show-pannel label-credits {
+  grid-column: 2 / 3;
+  grid-row: 11 / 12;
+}
+.wor-show-pannel content-credits {
+  grid-column: 3 / 4;
+  grid-row: 11 / 12;
+}
+.wor-show-pannel content-credits-remain {
+  grid-column: 4 / 5;
+  grid-row: 11 / 12;
+}
+
+.wor-show-pannel label-links {
+  grid-column: 2 / 3;
+  grid-row: 12 / 13;
+}
+.wor-show-pannel content-links {
+  grid-column: 3 / 4;
+  grid-row: 12 / 13;
+}
+.wor-show-pannel content-links-remain {
+  grid-column: 4 / 5;
+  grid-row: 12 / 13;
+}
+
+.wor-show-pannel reflet {
+  grid-column: 4 / 5;
+  grid-row: 2 / 5;
+}
+
+.wor-show-pannel nav-right{
+  grid-column: 5 / 6;
+  grid-row: 1 / 13;
+}
+
+
+/* Work's Edit Grid */
+.wor-edit-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 220px 140px 1fr;
+  grid-template-rows: repeat(10,auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+
+.wor-edit-pannel > * {
+  /* background-color: #ddd; /* Gridの背景色 */
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.wor-edit-pannel label-aka {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.wor-edit-pannel input-aka {
+  grid-column: 3 / 5;
+  grid-row: 1 / 2;
+}
+
+.wor-edit-pannel label-yomi {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.wor-edit-pannel input-yomi {
+  grid-column: 3 / 5;
+  grid-row: 2 / 3;
+}
+
+.wor-edit-pannel label-subtitle {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.wor-edit-pannel input-subtitle {
+  grid-column: 3 / 5;
+  grid-row: 3 / 4;
+}
+
+.wor-edit-pannel label-isjapanse {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.wor-edit-pannel input-isjapanse {
+  grid-column: 3 / 5;
+  grid-row: 4 / 5;
+}
+
+.wor-edit-pannel label-originaltitle {
+  grid-column: 2 / 3;
+  grid-row: 5 / 6;
+}
+.wor-edit-pannel input-originaltitle {
+  grid-column: 3 / 5;
+  grid-row: 5 / 6;
+}
+
+.wor-edit-pannel label-identifier {
+  grid-column: 2 / 3;
+  grid-row: 6 / 7;
+}
+.wor-edit-pannel input-identifier {
+  grid-column: 3 / 5;
+  grid-row: 6 / 7;
+}
+
+.wor-edit-pannel label-series {
+  grid-column: 2 / 3;
+  grid-row: 7 / 8;
+}
+.wor-edit-pannel input-series {
+  grid-column: 3 / 5;
+  grid-row: 7 / 8;
+}
+.wor-edit-pannel input-serial {
+  grid-column: 4 / 5;
+  grid-row: 7 / 8;
+}
+.wor-edit-pannel label-releasedate {
+  grid-column: 2 / 3;
+  grid-row: 8 / 9;
+}
+.wor-edit-pannel input-releasedate {
+  grid-column: 3 / 5;
+  grid-row: 8 / 9;
+}
+
+.wor-edit-pannel label-tags {
+  grid-column: 2 / 3;
+  grid-row: 9 / 10;
+}
+.wor-edit-pannel area-tags {
+  grid-column: 3 / 5;
+  grid-row: 9 / 10;
+}
+
+.wor-edit-pannel label-participantname {
+  grid-column: 2 / 3;
+  grid-row: 10 / 11;
+}
+.wor-edit-pannel content-participantname {
+  grid-column: 3 / 5;
+  grid-row: 10 / 11;
+}

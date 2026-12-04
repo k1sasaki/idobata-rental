@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= TheTitle %></title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+  <body>
+    <%= render 'layouts/topBar' %>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-2">
+          <%= render 'shared/leftSide' %>
+        </div>
+        <div class="col-md-7">
+          <span id="notice"><%= notice %></span>
+          <span id="alert"><%= alert %></span>
+          <div class="mx-auto">      
+            <%= yield %>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <%= render 'shared/rightSide' %>
+        </div>
+      </div>
+    </div>
+    <%= render 'layouts/footer' %>
+    <%= render 'layouts/debugLine' %>
+  </body>
+</html>

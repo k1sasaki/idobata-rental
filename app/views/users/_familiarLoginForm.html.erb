@@ -1,0 +1,24 @@
+<%# すでに登録済みのファミリア(常連さん)がログインするだけのフォーム。
+    新規登録(_familiarSignupForm)とは別フォームに分けてあるので、
+    「はじめての方」のつもりでこちらを送ってしまうことはない。 %>
+
+<h3>ファミリア</h3>
+<p>
+  すでに登録済みの方は、お名前とパスコードでログインしてください。
+</p>
+
+<%= form_tag(users_path, :method => 'POST') do %>
+  <div class="field">
+    <%= label_tag "お名前" %>
+    <%= select_tag("user_id", options_for_select(@userList), :include_blank => "(選んでください)") %>
+  </div>
+  <div class="field">
+    <%= label_tag showLabel("pincode") %>
+    <%= text_field_tag :try_pincode %>
+  </div>
+  <br/>
+  <div class="actions">
+    <%= submit_tag "ログイン", :class => "btn btn-primary" %>
+  </div>
+  <%= hidden_field_tag :work_id, workId %>
+<% end %>

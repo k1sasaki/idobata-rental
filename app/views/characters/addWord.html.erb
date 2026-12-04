@@ -1,0 +1,41 @@
+<h2>ナイスなセリフ追加</h2>
+<div align="center">
+  <h4>
+    <%= @character.temp_part_name %>はこう言いました。
+  </h4>
+  <br>
+</div>
+
+<%= form_tag(character_create_word_path(:character_id => @character.id), :method => 'POST') do %>
+  <table border="1" bordercolor="white">
+    <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+      <th />
+      <th min-width="80px" class="text-center">作品名</th>
+      <th min-width="80px" class="text-center">状況</th>
+      <th min-width="80px" class="text-center">セリフ</th>
+      <th colspan="2"></th>
+    </tr>  
+
+    <%= render :partial => "niftyWordList", locals: {character: @character, locked: true, displacement: nil} %>
+
+    <tr bgcolor="aquamarine">
+      <td />
+      <td>
+        <%= select_tag(:work_name, options_for_select(@workInfos), {:include_blank => true}) %>        
+      </td>
+      <td>
+        <%= text_area_tag :context, "...ここで状況を説明して", size: "40x5" %>
+      </td>
+      <td>
+        <%= text_area_tag :word, "...ここにセリフを書く", size: "30x5" %>
+      </td>
+      <td>
+        <%= submit_tag "追加", :class => "btn btn-primary btn-xs" %>
+      </td>
+      <td>
+        <%= link_to 'キャンセル', character_path(:id => @character.id), :class => "btn btn-default btn-xs" %>
+      </td>
+    </tr>  
+
+  </table>
+<% end %>

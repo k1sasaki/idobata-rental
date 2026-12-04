@@ -1,0 +1,11 @@
+    <% roleList = @participant.getRoleList %>
+    <% if roleList.size > 0  %>
+      <% separator = "" %>
+      <% roleList.each do |roleName| %>
+        <%= showRoleName(roleName) %> 
+        <%= separator %>
+        <% separator = "," %>
+      <% end %>
+    <% else %>
+      未設定
+    <% end %>

@@ -1,0 +1,14 @@
+<%# 長過ぎ打ち切りのため、使用停止 %>
+<% separator = "" %>  
+<% nameList.each do |actorName, participantId, characterName| %>
+  <% if participantId.present? %>    
+    <%= separator %><%= tag.a actorName, href: "/participants/" + participantId.to_s %> 
+  <% else %>
+    <%= separator %><%= actorName %>  
+  <% end %>
+  <% if characterName.present? %>
+    <%= "[" + characterName + "]" %>
+  <% end %>
+  <% separator = ", " %>
+<% end %>
+

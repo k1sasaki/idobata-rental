@@ -1,0 +1,34 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Means:</strong>
+  <%= @appreciation.means %>
+</p>
+
+<p>
+  <strong>Saw day:</strong>
+  <%= @appreciation.saw_day_id %>
+</p>
+
+<p>
+  <strong>Evaluation:</strong>
+  <%= @appreciation.evaluation %>
+</p>
+
+<p>
+  <strong>Memo:</strong>
+  <%= @appreciation.memo %>
+</p>
+
+<p>
+  <strong>Work:</strong>
+  <%= @appreciation.work_id %>
+</p>
+
+<p>
+  <strong>User:</strong>
+  <%= @appreciation.user_id %>
+</p>
+
+<%= link_to 'Edit', edit_appreciation_path(@appreciation) %> |
+<%= link_to 'Back', appreciations_path %>

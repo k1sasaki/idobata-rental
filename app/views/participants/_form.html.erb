@@ -1,0 +1,144 @@
+<h2>人物の登録・編集</h2>
+<%= form_with(model: participant, local: true) do |form| %>
+  <div class="par-edit-pannel">
+    <div></div>
+    <label-aka>
+      <%= content_tag(:div, showLabel("aka"), :class => "rowlabel") %>
+    </label-aka>
+    <input-aka>
+      <div class="rowinput">
+        <%= form.text_field :aka, class: "yomi-source" %>
+      </div>
+    </input-aka>
+    <div></div>
+
+    <div></div>
+    <label-yomi>
+      <%= content_tag(:div, showLabel("yomi"), :class => "rowlabel") %>
+    </label-yomi>
+    <input-yomi>
+      <div class="rowinput">
+        <%= form.text_field :yomi, class: "yomi-target" %>
+      </div>
+    </input-yomi>
+    <div></div>
+
+    <div></div>
+    <label-role>
+    </label-role>
+    <input-role>
+    </input-role>
+    <div></div>
+
+    <div></div>
+    <label-desc>
+      <%= content_tag(:div, showLabel("desc"), :class => "rowlabel") %>
+    </label-desc>
+    <area-desc>
+      <div class="rowarea">
+        <%= form.text_area :desc %>
+      </div>
+    </area-desc>
+    <div></div>
+
+    <div></div>
+    <label-deceased>
+      <%= content_tag(:div, showLabel("deceased"), :class => "rowlabel") %>
+    </label-deceased>
+    <input-deceased>
+      <div class="rowcontent">
+        <div class=".col-auto">
+          <%= form.check_box :deceased %>
+        </div>
+      </div>
+    </input-deceased>
+    <div></div>
+
+    <div></div>
+    <label-deathday>
+      <%= content_tag(:div, showLabel("death_day_id"), :class => "rowlabel") %>
+    </label-deathday>
+    <input-deathday>
+      <div class="rowthatday">
+        <%= select_tag("deathday_year", options_for_select(Global::Years, {:selected => @death_day.year}), {:include_blank => true}) %>年
+        <%= select_tag("deathday_month", options_for_select(Global::Months, {:selected => @death_day.month}), {:include_blank => true}) %>月
+        <%= select_tag("deathday_day", options_for_select(Global::Days, {:selected => @death_day.day}), {:include_blank => true}) %>日
+        <%= form.check_box :delete_required_death %>:抹消
+        <br>わからないときは空に。月日はわかれば・・・   
+      </div>
+    </input-deathday>
+    <div></div>
+    <div></div>
+    <label-birthday>
+      <%= content_tag(:div, showLabel("birth_day_id"), :class => "rowlabel") %>
+    </label-birthday>
+    <input-birthday>
+      <div class="rowthatday">
+        <%= select_tag("birthday_year", options_for_select(Global::Years, {:selected => @birth_day.year}), {:include_blank => true}) %>年
+        <%= select_tag("birthday_month", options_for_select(Global::Months, {:selected => @birth_day.month}), {:include_blank => true}) %>月
+        <%= select_tag("birthday_day", options_for_select(Global::Days, {:selected => @birth_day.day}), {:include_blank => true}) %>日
+        <%= form.check_box :delete_required_birth %>:抹消
+        <br>わからないときは空に。わかる範囲で・・・      
+      </div>
+    </input-birthday>
+    <div></div>
+
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+
+    <% if @handover.present? && @handover[:work_id].present? %>
+      <div></div>
+      <label-workname>
+        <%= content_tag(:div,  "出演作品", :class => "rowlabel") %>
+      </label-workname>
+      <content-workname>
+        <div class="rowcontent">
+          <ul>
+            <li>
+              <%= showWorkNameFullName(@handover[:work_id].to_i) %>
+            </li>
+          </ul>
+        </div>
+      </content-workname>
+      <div></div>
+    <% end %>
+
+
+  </div>
+  <div class="actions" align="center">
+    <% if @handover.present? %>
+      <%= form.hidden_field :casting_id, :value => @handover[:casting_id] %>
+    <% end %>
+    <% if controller.action_name != "edit" %>
+      <%= form.submit "同名を確認する", :class => "btn btn-default" %>
+    <% end %>
+    <%= hidden_field_tag :death_day_id, @death_day.id %>
+    <%= hidden_field_tag :birth_day_id, @birth_day.id %>
+    <%= form.submit "登録・編集", :class => "btn btn-primary" %>
+    <% if participant.isDeletable?() %>
+      <%= link_to '削除', participant, method: :delete, data: { confirm: 'この' + participant.aka.to_s + 'は削除可能です。本当に削除しますか?'}, :class => "btn btn-danger" %>
+    <% end %>
+
+
+  </div>
+
+<% end %>
+
+<div align="center">
+  <% if @participant.id.present? %>
+    <%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %>
+  <% elsif @handover[:work_id].present? %>
+    <%= link_to 'キャンセル', work_path(:id => @handover[:work_id]), :class => "btn btn-default" %>
+  <% else %>
+    <%= link_to 'キャンセル', home_participants_path, :class => "btn btn-default" %>
+  <% end %>
+</div>
+
+

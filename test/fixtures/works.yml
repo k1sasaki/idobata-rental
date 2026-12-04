@@ -1,0 +1,19 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  aka: MyString
+  is_japanese: false
+  original_title: MyString
+  identifier: MyString
+  sub_title: MyString
+  release_date_id: 1
+  tags: MyText
+
+two:
+  aka: MyString
+  is_japanese: false
+  original_title: MyString
+  identifier: MyString
+  sub_title: MyString
+  release_date_id: 1
+  tags: MyText

@@ -1,0 +1,33 @@
+<h2>ナイスなセリフ一覧</h2>
+
+<table border="1" bordercolor="white">
+  <thead>
+    <tr bgcolor="lightcyan">
+      <th class="text-center" width="200px">登場人物名</th>
+      <th class="text-center" width="200px">配役<br>(未登録)</th>
+      <th class="text-center">ナイスなセリフ</th>
+      <th ></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% oldCharaId = nil %>         
+    <% @arrayExpandCharacters.each do |character| %>
+      <% if character.nifty_words.present? %>
+        <% if character.id != oldCharaId %>
+          <% oldCharaId = character.id %>
+          <% i += 1 %>
+          <%= trOddBGcolor(i)%>
+            <td><%= character.temp_part_name %></td>
+            <td><%= showActorNameBothFromHash(character.actor_id, character.temp_actor_name, @actor2Aka) %></td>
+            <td><%= showEachNiftyWordTag(character.nifty_words) %></td>
+            <td><%= (link_to 'Show', character_path(:id => character.id, :work_id => character.work_id), :class=> "btn btn-default btn-xs") if character.work_id.present? && character.nifty_words.present? %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>
+
+<br>

@@ -1,0 +1,779 @@
+@import "bootstrap-sprockets";
+@import "bootstrap";
+
+
+/* mixins, variables, etc. */
+
+$gray-medium-light: #eaeaea;
+
+@mixin box_sizing {
+  -moz-box-sizing:    border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing:         border-box;
+}
+
+
+
+/* universal */
+
+body {
+  padding-top: 0px;
+}
+
+section {
+  overflow: auto;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.center {
+  text-align: center;
+  h1 {
+    margin-bottom: 10px;
+  }
+}
+
+
+/* keep color button's caption */
+
+a:visited{
+  color: inherit;
+}
+
+
+/* typography */
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1;
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: -2px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2em;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: normal;
+  color: $gray-light;
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.7em;
+}
+
+input, select, textarea {
+  font-size: 90%;
+}
+
+
+#alert {
+  color: orangered;
+}
+
+/* header */
+
+#logo {
+  float: left;
+  margin-right: 10px;
+  font-size: 1.7em;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  padding-top: 9px;
+  font-weight: bold;
+  &:hover {
+    color: white;
+    text-decoration: none;
+  }
+}
+
+/* footer */
+
+footer {
+  margin-top: 45px;
+  padding-top: 5px;
+  border-top: 1px solid $gray-medium-light;
+  background-color: black;
+  color: $gray-light;
+  a {
+    color: $gray;
+    &:hover {
+      color: $gray-darker;
+    }
+  }
+  small {
+    float: left;
+  }
+  ul {
+    float: right;
+    list-style: none;
+    li {
+      float: left;
+      margin-left: 15px;
+    }
+  }
+}
+
+.page_index{
+  color:skyblue;
+}
+
+/* reference form */
+
+.rowlabel{
+  display:inline-flex;
+  list-style-type: none;
+  font-size: 1.2em;  
+  width:75px;
+  height:50px;
+  padding:15px 5px;
+  
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowlabel-button{
+  display:inline-flex;
+  list-style-type: none;
+  font-size: 1.2em;  
+  width:75px;
+  height:50px;
+  padding:5px;
+  text-align: left;
+  
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#e0ffff));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #e0ffff 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #e0ffff 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowlabel-button:active {
+  box-shadow: none;
+  transform: translate3d(2px, 2px, 0px);
+}
+
+.quicklink-button{
+  display:inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  list-style-type: none;
+  font-size: 0.75em;
+  width:75px;
+  height:25px;
+  padding:2px 5px;
+  margin: 0 4px 4px 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #185a8a;
+
+  border: 1px solid #ccc;
+  background: #e6f1fb;
+  background: -webkit-gradient(linear, left top, left bottom, from(#eaf4ff), to(#7ec8f5));
+  background: -webkit-linear-gradient(top, #eaf4ff 0%, #7ec8f5 100%);
+  background: linear-gradient(to bottom, #eaf4ff 0%, #7ec8f5 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.quicklink-button:active {
+  box-shadow: none;
+  transform: translate3d(2px, 2px, 0px);
+}
+.quicklink-button:hover {
+  color: #185a8a;
+  text-decoration: underline;
+}
+
+.rowlabel-dummy{
+  display:inline-flex;
+  list-style-type: none;
+  font-size: 1.2em;  
+  width:75px;
+  height:50px;
+  padding:15px 5px;
+  
+}
+
+.rowcontent{
+  display:inline-flex;
+  font-size: 1.50em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:330px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowcontent-short{
+  display:inline-flex;
+  font-size: 1.50em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:220px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowcontent-remain{
+  display:inline-flex;
+  font-size: 1.50em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:110px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.rowcontent-area{
+  display:inline-flex;
+  font-size: 1.20em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:150px;
+  width:330px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.rowcontent-area-short{
+  display:inline-flex;
+  font-size: 1.20em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:150px;
+  width:210px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.rowcontent-area-short ul, ol {
+  padding: 0.1px 0.1px 0.1px 1em;
+}
+
+.rowcontent-area-short ul li, ol li {
+  line-height: 1.2;
+  padding: 0.1em 0;
+}
+
+
+
+
+.rowcontent-button{
+  display:inline-flex;
+  font-size: 1.50em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:330px;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowcontent-button:active {
+  box-shadow: none;
+  transform: translate3d(2px, 2px, 0px);
+}
+.rowcontent-button-short{
+  display:inline-flex;
+  font-size: 1.50em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:210px;
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowcontent-button-short:active {
+  box-shadow: none;
+  transform: translate3d(2px, 2px, 0px);
+}
+.separator{
+  display:inline;
+
+}
+.navigator{
+  display:inline-flex;
+  margin-top: 150px;
+  margin-left: 10px;
+  width: 20px;
+  height: 20px;  
+}
+
+.reflet{
+  display:inline-flex;
+  width: 110px;
+}
+
+.thumbreflet{
+  display:inline-flex;
+  width: 30px;
+}
+
+
+/* edit form */
+
+.rowinput{
+  display:inline-flex;
+  font-size: 1.5em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:330px;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowarea{
+  display:inline-flex;
+  font-size: 1.5em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:200px;
+  width:330px;
+
+  overflow: auto;
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+.rowthatday{
+  display: inline-block;
+  padding: 0.5em 0.5em;
+  width:330px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+
+
+/* result */
+.result-prompt{
+  color: green;
+  font-size: 1.2em; 
+
+}
+
+.result-prompt-fault{
+  color: orangered;
+  font-size: 1.2em; 
+
+}
+
+.result-desc{
+  display: inline-block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  background: #668ad8;/*ボタン色*/
+  color: #FFF;
+  border-bottom: solid 4px #627295;
+  border-right: solid 4px #627295;
+  border-radius: 2px;
+}
+
+.result-url{
+  text-decoration : underline;
+  
+}
+
+
+/* General List 650px */
+.element-list {
+	width: 650px;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: repeat(auto-fill, auto);
+}
+.element-list > * {
+  /* background-color: lightcyan; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+.element-list >.row{
+	display: contents;
+}
+
+
+/* Element for link */
+.link-element {
+  max-width: 630x;
+  margin: 0.2em 0em 0em 0em;
+  display: grid;
+  grid-template-columns: 40px 190px 300px 50px 1fr;
+  grid-template-rows: repeat(2, auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+.link-element > * {
+  /* background-color: #ddd; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.link-element-order  {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+.link-element-order-filler  {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.link-element-direct  {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.link-element-pulldown  {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.link-element-content  {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  font-size: 1.3em;
+}
+.link-element-content-filler  {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.link-element-command1  {
+  grid-column: 4 / 5;
+  grid-row: 1 / 3;
+}
+
+.link-element-command2  {
+  grid-column: 5 / 6;
+  grid-row: 1 / 3;
+}
+/* Header above  */
+.link-element-order-header  {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  text-align: center;
+  font-size: 1.3em;
+}
+.link-element-direct-header  {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  text-align: center;
+  font-size: 1.3em;
+}
+.link-element-content-header  {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  text-align: center;
+  font-size: 1.3em;
+}
+.link-element-command-header  {
+  grid-column: 4 / 6;
+  grid-row: 1 / 2;
+  text-align: center;
+  font-size: 1.3em;
+}
+.link-element-filler {
+  grid-column: 1 / 6;
+  grid-row: 1 / 2;
+  font-size: 0.8em;
+}
+
+/* conpact list 450px */
+.conpact-list {
+	width: 450px;
+	display: grid;
+  grid-template-columns: 350px 1fr;
+  grid-template-rows: repeat(auto-fill, auto);
+}
+.conpact-list > * {
+  /* background-color: lightcyan; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+.conpact-list >.row{
+	display: contents;
+}
+.conpact-list-title {
+  width: 450px;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  grid-template-rows: repeat(1, auto);
+}
+.conpact-list-title left {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+.conpact-list-title right {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+
+
+
+
+.element-order{
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width:40px;
+  height:41px;
+  text-decoration: none;
+  text-align: center;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+.element-direct{
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width:220px;
+  height:41px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+.element-content{
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width:300px;
+  height:41px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+.element-pulldown{
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width:490px;
+  height:41px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+
+.element-command{
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width:50px;
+  height:82px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+
+
+/* confirm board */
+.confirm-board {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(6,auto);
+  grid-gap: 00rem; /* Grid間のスキマ */
+}
+
+.confirm-board > * {
+  /* background-color: lightcyan; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.confirm-board leadings {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+.confirm-board matched-header {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  font-size: 1.1em;  
+  padding :5px 20px;
+  margin-top: 5px;
+}
+.confirm-board matched {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+
+.confirm-board liked-header {
+  grid-column: 1 / 2;
+  grid-row: 4 / 5;
+  font-size: 1.1em;  
+  padding :5px 20px;
+  margin-top: 5px;
+}
+
+.confirm-board liked {
+  grid-column: 1 / 2;
+  grid-row: 5 / 6;
+}
+
+.confirm-board command {
+  grid-column: 1 / 2;
+  grid-row: 6 / 7;
+  margin-top: 10px;
+}
+
+
+
+
+.board-content {
+  display:inline-flex;
+  font-size: 1.20em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:500px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.board-content-center {
+  display:inline-flex;
+  font-size: 3.00em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:50px;
+  width:500px;
+  overflow: auto;
+
+  padding :5px 50px;
+  
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.board-area {
+  display:inline-flex;
+  font-size: 1.20em;  
+  background-color:whitesmoke;
+  justify-content: space-between;
+  height:150px;
+  width:500px;
+  overflow: auto;
+
+  padding:5px;
+
+  border: 1px solid #ccc;
+  background: #f1e767;
+  background: -webkit-gradient(linear, left top, left bottom, from(#fdfbfb), to(#ebedee));
+  background: -webkit-linear-gradient(top, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(to bottom, #fdfbfb 0%, #ebedee 100%);
+  -webkit-box-shadow: inset 1px 1px 1px #fff;
+  box-shadow: inset 1px 1px 1px #fff;
+}
+
+.board-pannel {
+  display: inline-block;
+  padding: 0.5em 0.1em;
+  width: 500px;
+  height: 50px;
+  text-decoration: none;
+  background: #ebedee;
+  border-bottom: solid 2px #d2d2d3;
+  border-right: solid 2px #d2d2d3;
+}
+
+
+
+

@@ -1,0 +1,10 @@
+<div align="right" >
+  <% if session[:debugMode] != "_" %>
+    <%= " ownerName:" + session[:ownerName] %>
+    <%= ",amIowner:" + session[:amIowner].to_s %>
+    <%= ",amIfamiliar:" + showUserName(session[:amIfamiliar].to_i) %>
+    <%= (",recommendation:" + session[:recommendation]) if session[:recommendation].present? %>
+    <%= ",IP:" + request.remote_ip %>
+  <% end %>
+  <%= link_to session[:debugMode], toggleDebug_path(returnTo: request.fullpath) %>
+</div>

@@ -1,0 +1,24 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Owner name:</strong>
+  <%= @vault.owner_name %>
+</p>
+
+<p>
+  <strong>Pincode:</strong>
+  <%= @vault.pincode %>
+</p>
+
+<p>
+  <strong>Start date:</strong>
+  <%= @vault.start_date %>
+</p>
+
+<p>
+  <strong>Recently use date:</strong>
+  <%= @vault.recently_use_date %>
+</p>
+
+<%= link_to 'Edit', edit_vault_path(@vault) %> |
+<%= link_to 'Back', vaults_path %>

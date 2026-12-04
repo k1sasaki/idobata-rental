@@ -1,0 +1,113 @@
+// Place all the styles related to the rekords controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+/* Rekord's Edit Grid */
+.rek-edit-pannel {
+  max-width: 500px;
+  margin: 2em auto;
+  display: grid;
+  grid-template-columns: 40px 80px 340px 1fr;
+  grid-template-rows: repeat(9,auto);
+}
+
+.rek-edit-pannel > * {
+  /* background-color: #ddd; /* Gridの背景色 */ 
+  /* padding: 0.2rem; /* Gridセルのpadding */
+}
+
+.rek-edit-pannel label-rekordedday {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.app-edit-pannel input-rekordedday {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.rek-edit-pannel label-language {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.app-edit-pannel input-language {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+
+.rek-edit-pannel label-superlanguage {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.app-edit-pannel input-superlanguage {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+
+.rek-edit-pannel label-playtime {
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+.app-edit-pannel input-playtime {
+  grid-column: 3 / 4;
+  grid-row: 4 / 5;
+}
+
+.rek-edit-pannel label-density {
+  grid-column: 2 / 3;
+  grid-row: 5 / 6;
+}
+.app-edit-pannel input-density {
+  grid-column: 3 / 4;
+  grid-row: 5 / 6;
+}
+
+.rek-edit-pannel label-condition {
+  grid-column: 2 / 3;
+  grid-row: 6 / 7;
+}
+.app-edit-pannel input-condition {
+  grid-column: 3 / 4;
+  grid-row: 6 / 7;
+}
+
+.rek-edit-pannel label-medium-pulldown {
+  grid-column: 2 / 3;
+  grid-row: 7 / 8;
+}
+.app-edit-pannel input-medium-pulldown {
+  grid-column: 3 / 4;
+  grid-row: 7 / 8;
+}
+
+.rek-edit-pannel label-medium-direct {
+  grid-column: 2 / 3;
+  grid-row: 8 / 9;
+}
+.app-edit-pannel input-medium-direct {
+  grid-column: 3 / 4;
+  grid-row: 8 / 9;
+}
+
+.rek-edit-pannel label-position {
+  grid-column: 2 / 3;
+  grid-row: 9 / 10;
+}
+.app-edit-pannel input-position {
+  grid-column: 3 / 4;
+  grid-row: 9 / 10;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

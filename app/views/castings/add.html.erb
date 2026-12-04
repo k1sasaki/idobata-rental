@@ -1,0 +1,92 @@
+<h2>出演者の追加</h2>
+<h2><%= @work.concateName() %></h2>
+
+<div class="link-element">
+  <div class="link-element-order-header">
+    <%= "順序" %>
+  </div>
+  <div class="link-element-direct-header">
+    <%= "出演者名(直接入力優先)" %>
+  </div>
+  <div class="link-element-content-header">
+    <%= "配役名" %>
+  </div>
+  <div class="link-element-command-header">
+  </div>
+</div>
+
+<%= form_tag(casting_register_path(:casting_id => 0), :method => 'POST') do %>
+  <div class="link-element">
+    <div class="link-element-order">
+      <div class="element-order">
+        <%= number_field_tag :credit_order, "", :size=> ORDER_NUMBER_WIDTH, :min => 1 %>
+      </div>
+    </div>
+    <div class="link-element-direct">
+      <div class="element-direct">
+        <%= text_field_tag :temp_actor_name, "", :size => 23 %>
+        <%= submit_tag "^", :class => "btn btn-info btn-xs" %>        
+      </div>
+    </div>
+    <div class="link-element-content">
+      <div class="element-content">
+        <%= text_field_tag :character_name, "", :size => 40 %>
+      </div>
+    </div>
+
+    <div class="link-element-order-filler">
+      <div class="element-order">
+      </div>
+    </div>
+    <div class="link-element-pulldown">
+      <div class="element-pulldown">   
+        <% if @pointedParticipantId.present? %> 
+          <%= collection_select(:participant, "participant_id", @participantList, :id, :aka, {:selected => @pointedParticipantId}) %>
+        <% else %>
+          <%= collection_select(:participant, "participant_id", @participantList, :id, :aka) %>
+        <% end %>
+      </div>
+    </div>
+    <div class="link-element-content-filler">
+      <div class="element-content-filler">    
+      </div>
+    </div>
+    <div class="link-element-command1">
+      <div class="element-command">    
+        <%= hidden_field_tag :work_id, @work.id %>
+        <%= submit_tag "追加", :class => "btn btn-primary btn-sm" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+<br />
+<%= "一覧に人物名が現れないときは、直接入力した人物を仮登録できます。" %>
+<%= "わからないときは「不明」でもよいでしょう。" %>
+<%= "プルダウンを頭出ししたいときは、直接入力に先頭文字列を入れて「^」を押します" %>
+<br />
+<br />
+<div align="center"><%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %></div>
+
+<h4>追加済み出演者</h4>
+<div class="confirm-board">
+  <liked>
+    <div class="board-area">
+      <ul>
+        <% i = 0 %>
+        <% Casting.each_by_credit_order(@work.id) do |casting| %>
+          <% i += 1 %>
+          <li>
+            <% if casting.actor_id.present? && casting.actor_id != 0 %>
+              <%= actorName = @actor2Aka[casting.actor_id] %>
+            <% else %>
+              <%= casting.temp_actor_name.to_s + "...(未登録)" %>
+            <% end %>
+          </li>
+        <% end %>
+        <% if i == 0 %>
+          <%= "(なし)"  %>
+        <% end %>
+      </ul>
+    </div>
+  </liked>
+</div>    

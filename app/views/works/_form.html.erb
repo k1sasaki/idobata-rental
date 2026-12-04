@@ -1,0 +1,177 @@
+<h2>作品の登録・編集</h2>
+<%= form_with(model: work, local: true) do |form| %>
+  <% if work.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(work.errors.count, "error") %> prohibited this work from being saved:</h2>
+
+      <ul>
+      <% work.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="wor-edit-pannel">
+    <div></div>
+    <label-aka>
+      <%= content_tag(:div, showLabel("aka"), :class => "rowlabel") %>
+    </label-aka>
+    <input-aka>
+      <div class="rowinput"><%= form.text_field :aka, class: "yomi-source" %></div>
+    </input-aka>
+    <div></div>
+
+    <div></div>
+    <label-yomi>
+      <%= content_tag(:div, showLabel("yomi"), :class => "rowlabel") %>
+    </label-yomi>
+    <input-yomi>
+      <div class="rowinput"><%= form.text_field :yomi, class: "yomi-target" %></div>
+    </input-yomi>
+    <div></div>
+
+    <div></div>
+    <label-subtitle>
+      <%= content_tag(:div, showLabel("sub_title"), :class => "rowlabel") %>
+    </label-subtitle>
+    <input-subtitle>
+        <div class="rowinput"><%= form.text_field :sub_title %></div>
+    </input-subtitle>
+    <div></div>
+
+    <div></div>
+    <label-isjapananese>
+      <%= content_tag(:div, showLabel("Is Japanese"), :class => "rowlabel") %>
+    </label-isjapananese>
+    <input-isjapananese>
+        <div class="rowinput"><%= form.check_box :is_japanese %></div>
+    </input-isjapananese>
+    <div></div>
+
+    <div></div>
+    <label-originaltitle>
+      <%= content_tag(:div, showLabel("original_title"), :class => "rowlabel") %>
+    </label-originaltitle>
+    <input-originaltitle>
+      <div class="rowinput"><%= form.text_field :original_title %></div>
+    </input-originaltitle>
+    <div></div>
+
+    <div></div>
+    <label-identifier>
+      <%= content_tag(:div, showLabel("identifier"), :class => "rowlabel") %>
+    </label-identifier>
+    <input-identifier>
+        <div class="rowinput"><%= form.text_field :identifier %></div>
+    </input-identifier>
+    <div></div>
+
+    <div></div>
+    <label-series>
+      <%= content_tag(:div, showLabel("series_name"), :class => "rowlabel") %>
+    </label-series>
+    <input-series>
+      <div class="rowcontent-short">
+        <%= form.text_field :series_name, :size => "16" %>
+      </div>
+    </input-series>
+    <input-serial>
+      <div class="rowcontent-remain">
+        <%= form.text_field :series_serial, :size => "4" %>作目
+      </div>
+    </input-serial>
+    <div></div>
+
+    <div></div>
+    <label-releasedate>
+      <%= content_tag(:div, showLabel("release_date_id"), :class => "rowlabel") %>
+    </label-releasedate>
+    <input-releasedate>
+      <div class="rowthatday">
+        <% if @release_day.isUnset() %>
+          <%= select_tag("release_date_year", options_for_select(Global::Years, {:selected => PRIME_ISSUE_DATE}), {:include_blank => true}) %>年
+        <% else %>
+          <%= select_tag("release_date_year", options_for_select(Global::Years, {:selected => @release_day.year}), {:include_blank => true}) %>年
+        <% end %>
+        <%= select_tag("release_date_month", options_for_select(Global::Months, {:selected => @release_day.month}), {:include_blank => true}) %>月
+        <%= select_tag("release_date_day", options_for_select(Global::Days, {:selected => @release_day.day}), {:include_blank => true}) %>日
+        <%= form.check_box :delete_required %>:抹消
+        <br>わからないときは空に。わかる範囲で・・・
+      </div>      
+    </input-releasedate>
+    <div></div>
+
+    <div></div>
+    <label-tags>
+      <%= content_tag(:div, showLabel("tags"), :class => "rowlabel") %>
+    </label-tags>
+    <area-tags>
+      <div class="rowarea">
+        <%= form.text_area :tags %>
+        <div class="field">
+          <% if Vault.getGenres(session[:ownerName]).present? %>        
+            <% Vault.getGenres(session[:ownerName]).each do |genre| %>
+              <div>
+                <%= form.check_box :genre, {multiple: true}, genre, nil %>
+                  <font size="-2">
+                    <%= genre %>
+                  </font>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+    </area-tags>
+    <div></div>
+
+    <% if @handover.present? %>
+      <div></div>
+      <label-participantname>
+        <%= content_tag(:div,  "出演者", :class => "rowlabel") %>
+      </label-participantname>
+      <content-participantname>
+        <div class="rowcontent">
+          <ul>
+            <li>
+              <%= showParticipantName(@handover[:participant_id].to_i) %>
+            </li>
+          </ul>
+        </div>
+      </content-participantname>
+      <div></div>
+    <% end %>
+
+  </div>
+
+  <div align="center">
+    <div class="actions">
+      <% if @handover.present? %>
+        <%= form.hidden_field :casting_id, :value => @handover[:casting_id] %>
+      <% end %>
+      <% if controller.action_name != "edit" %>
+        <%= form.submit "同名を確認する", :class => "btn btn-default" %>
+      <% end %>
+
+      <%= hidden_field_tag :release_day_id, @release_day.id %>
+
+      <%= form.submit "登録・編集", :class => "btn btn-primary" %>
+      <% if work.isDeletable? %>
+        <%= link_to '削除する', work, method: :delete, data: { confirm: 'この' + work.concateName() + 'は削除可能です。本当に削除しますか?'}, :class => "btn btn-danger" %>
+      <% end %>
+
+    </div>
+  </div>
+
+<% end %>
+<div align="center">
+  <% if @work.id.present? %>
+    <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+  <% elsif @handover.present? %>
+    <%= link_to 'キャンセル', participant_path(:id => @handover[:participant_id].to_i), :class => "btn btn-default" %>
+  <% else %>
+    <%= link_to 'キャンセル', home_works_path, :class => "btn btn-default" %>
+  <% end %>
+</div>
+

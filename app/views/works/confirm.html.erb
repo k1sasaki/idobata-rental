@@ -1,0 +1,92 @@
+<h2>同名作品の確認</h2>
+
+<div class="confirm-board">
+  <leadings>
+    <div class="board-pannel">
+      <% if @participant.present? %>
+        <font size="+1">
+         「<%= @participant.aka %>」
+        </font>
+        が出演していた
+      <% else %>
+        その
+      <% end %>
+      <font size="+1">
+        「<%= @paramName %>」
+      </font>
+      は、この作品かもしれません・・・
+    </div>  
+  </leadings>
+
+  <matched-header>
+    <div class="conpact-list">
+      <div>同一名</div>
+      <div>この作品?</div>
+    </div>
+  </matched-header>
+
+  <matched>
+    <div class="board-content">
+      <% if @matchedNames.size == 0 %>
+        <%= "ありません!" %>
+      <% else %>
+        <div class="conpact-list">
+          <% @matchedNames.each do |name, id| %>
+            <div><%= name %></div>
+            <div>  
+              <% if @work.present? && (@work.id == id ) %>
+                <%= '***' %>  
+              <% else %>
+                <%= link_to 'はい', work_path(id) %>  
+              <% end %>
+            </div>
+          <% end %>
+        </div>          
+      <% end %>
+    </div>  
+  </matched>
+
+  <liked-header>
+    <div class="conpact-list">
+      <div>類似名</div>
+      <div>この作品?</div>
+    </div>
+  </liked-header>
+
+  <liked>
+    <div class="board-area">
+      
+        <% if @likedNames.size == 0 %>
+            <%= "該当なし!" %>
+        <% else %>
+          <div class="conpact-list">
+            <% @likedNames.each do |name, id| %>
+                <div><%= name %></div>  
+                <div><%= link_to 'はい', work_path(id) %></div>  
+            <% end %>
+          </div>
+        <% end %>
+    </div>  
+  </liked>
+
+  <command>
+
+    <div align="center">
+      <% if @participant.present? %>
+        <%= link_to 'キャンセル', participant_path(:id => @participant.id), :class => "btn btn-default" %>
+      <% else %>
+        <%= link_to 'キャンセル', home_participants_path, :class => "btn btn-default" %>
+      <% end %>
+      <% if @casting.present? %>
+        <%= link_to '新たに作る', work_handover_path(:work_id => 0, :name => @paramName, :casting_id => @casting.id, :participant_id => @participant.id), :class => "btn btn-default"  %>
+      <% elsif @work.present? %>
+        <%= link_to '編集に戻る', edit_work_path(:id => @work.id, :name => @paramName), :class => "btn btn-default"  %>
+      <% else %>
+        <%= link_to '追加に戻る', new_work_path(:work_id => 0, :name => @paramName), :class => "btn btn-default"  %>
+      <% end %>  
+    </div>
+  </command>
+
+</div>
+
+

@@ -1,0 +1,64 @@
+<h1>歩きかた</h1>
+
+<p>
+  <%= TheTitle %>は、仲間どうしでお互いの録画作品を教え合い・貸し借りするための場所です。
+  ここでは、はじめて来た方のために簡単な使い方をまとめます。
+</p>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>1. 3つの立場があります</strong></div>
+  <div class="panel-body">
+    <dl>
+      <dt>一見さん(ログイン不要)</dt>
+      <dd>作品の一覧や詳細を、いつでも自由に見られます。これだけなら何も登録しなくて大丈夫です。</dd>
+      <dt>ファミリア(お名前とパスワードを決めた方)</dt>
+      <dd>「観た」記録(鑑賞記録)を書けるようになります。</dd>
+      <dt>オーナー</dt>
+      <dd>作品や媒体の追加・編集を行う人です。はじめにここを案内してくれた方だけに限らず、信頼できるファミリアが後から加わることもあります。</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>2. はじめての方(ファミリアになる)</strong></div>
+  <div class="panel-body">
+    <p>
+      ヘルプの「<%= link_to "ログイン", login_path %>」を開くと、真ん中の「ファミリア」欄の下に
+      「初めての方はこちら」という登録フォームがあります。お名前と、お好きな<%= showLabel("pincode") %>を決めて
+      「仲間になる」を押すだけで登録できます。
+    </p>
+    <p>
+      <%= showLabel("pincode") %>は、あなたになりすまして書き込まれないようにするための合言葉です。
+      難しいものでなくて構いません。忘れてしまったときは、オーナーに伝えれば変えてもらえます。
+    </p>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>3. 次からログインする</strong></div>
+  <div class="panel-body">
+    <p>
+      一度ファミリアになったら、ヘルプの「ログイン」から、「ファミリア」欄でお名前を選び、
+      <%= showLabel("pincode") %>を入れて「ログイン」を押してください。
+    </p>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>4. 観た記録を書く</strong></div>
+  <div class="panel-body">
+    <p>
+      ログインした状態で作品のページを開くと、緑色の「観た」というリンクがあります。
+      そこから感想などを書き残せます(一見さんのままでは表示されません)。
+    </p>
+  </div>
+</div>
+
+<div class="panel panel-default">
+  <div class="panel-heading"><strong>困ったときは</strong></div>
+  <div class="panel-body">
+    <p>
+      パスワードを忘れた・うまく登録できない、などのときは、あなたをここに案内してくれた方(オーナー)に聞いてください。
+    </p>
+  </div>
+</div>

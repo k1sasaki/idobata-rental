@@ -1,0 +1,259 @@
+<h2>作品一覧(<%= showRecommendHeading %>)</h2>
+<% @works = Work.none if @works.blank? %>
+<% @castingWithTempWorks = Casting.none if @castingWithTempWorks.blank? %>
+<div>
+  <%= (link_to '新規', new_work_path, :class => "btn btn-primary") if amIowner? %>
+  <%= button_tag "検索", type: "button", class: "btn btn-default", data: { toggle: "modal", target: "#narrowModal" } %>
+  <% activeFilter = [["通称", @aka_word], ["シリーズ名", @series_word], ["ジャンル・ノート", @genre_word], ["出演者[役名]", @cast_word]].find { |label, word| word.present? } %>
+  <% if activeFilter.present? %>
+    <%= activeFilter[0] + "「" + activeFilter[1] + "」で絞り込み中 " %>
+    <%= link_to 'リセット', works_path, :class => "btn btn-default btn-xs" %>
+  <% end %>
+</div>
+
+<div class="modal fade" id="narrowModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">作品の検索</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-6">
+            <h5>絞り込み</h5>
+            <%= form_tag(work_narrow_path(:work_id => 0), :method => 'GET') do %>
+              <div class="form-group">
+                <%= label_tag :aka_word, showLabel("Aka") %>
+                <%= text_field_tag :aka_word, @aka_word, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                <%= label_tag :series_word, showLabel("series_name") %>
+                <%= text_field_tag :series_word, @series_word, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                <%= label_tag :genre_word, showLabel("tags") %>
+                <%= text_field_tag :genre_word, @genre_word, class: "form-control" %>
+              </div>
+              <div class="form-group">
+                <%= label_tag :cast_word, "出演者[役名]" %>
+                <%= text_field_tag :cast_word, @cast_word, class: "form-control" %>
+              </div>
+              <%= link_to 'リセット', works_path, :class => "btn btn-default" %>
+              <%= submit_tag "絞り込む", :class => "btn btn-primary" %>
+            <% end %>
+          </div>
+          <div class="col-sm-6">
+            <h5>頭出し</h5>
+            <% if session[:recommendation] == Recommend::ALPHABETICAL %>
+              <%= form_tag(pointAt_works_path, :method => 'GET') do %>
+                <div class="form-group">
+                  <%= label_tag :yomi_word, "読み(ひらがな・カタカナ)" %>
+                  <%= text_field_tag :yomi_word, nil, class: "form-control" %>
+                </div>
+                <%= submit_tag "ここへ", :class => "btn btn-primary" %>
+              <% end %>
+            <% else %>
+              <p class="text-muted">頭出しは「辞書順」のときだけ使えます。トップバーの「並び順」から切り替えてください。</p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div align="center">
+  <%= will_paginate @works if @works.present? %>
+  <table border="1" bordercolor="white">
+    <thead>
+      <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+        <th min-width="80px" class="text-center">
+          <%= "Nr" %>
+        </th>
+        <th min-width="100px" class="text-center">
+          <%= showLabel("Aka") %>
+        </th>
+        <th class="text-center"><%= showLabel("Sub title") %></th>
+        <th class="text-center"><%= "リフレット" %></th>
+        <th class="text-center"><%= showLabel("Is japanese") %></th>
+        <th class="text-center"><%= showLabel("Original title") %></th>
+        <th class="text-center"><%= showLabel("Identifier") %></th>
+        <th min-width="100px" class="text-center">
+          <%= showLabel("series_name") %>
+        </th>
+        <th class="text-center"><%= showLabel("Release date") %></th>
+        <th min-width="100px" class="text-center">
+          <%= showLabel("tags") %>
+        </th>
+        <th min-width="100px" class="text-center" >
+          <%= "出演者[役名]" %>
+        </th>
+        <th>鑑賞</th>
+        <th>入手</th>
+        <th class="text-center"><%= showLabel("mediumname") %></th>
+        <th colspan="3" class="text-center"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% i = 0 %>
+      <% @works.each do |work| %>
+        <% i += 1 %>    
+        <%= trOddBGcolor(i)%>
+          <td><%= pageLineCounter(@works, i) %></td>
+          <td><%= link_to work.aka, work %></td>
+          <td><%= work.sub_title %></td>
+          <td><%= showWorkRefletThumb(work.id) %></td>
+          <td><%= showBoolean(work.is_japanese) %></td>
+          <td><%= work.original_title %></td>
+          <td><%= work.identifier %></td>
+          <td><%= showSeriesInfoToSearch(work.series_name, work.series_serial) if work.series_name.present? %></td>
+          <td><%= Thatday.find(work.release_date_id).getThatday() if (work.release_date_id.present?) && (work.release_date_id != 0)  %></td>
+          <td>
+            <%# <%= showGenre(work.tags) %>
+            <%= showAbbr(work.tags, LIMIT_ACTORS_LIST_LENGTH) %>
+          </td>
+          <td>
+            <%# <% if work.hasCasting? %>
+              <%# <%= render :partial => "castsWithLink", locals: {workId: work.id} %>
+            <%# <% end %>
+            <%# <%= render :partial => "actorsWithLink", locals: {nameList: @work2NameList[work.id]} %>
+            <%= showActorsList(@work2NameList[work.id]) %>
+          </td>
+          <td>
+            <%= showAppButton(work.id) %>
+          </td>
+          <td>
+            <%= showRekButton(work.id) %>
+          </td>          
+          <td>
+            <% if @work2MediumName[work.id].present? %>
+              <%= link_to @work2MediumName[work.id], medium_path(:id => 0, :mediumName => @work2MediumName[work.id]) %>
+            <% end %>
+          </td>          
+          <td><%= link_to '照会', work, :class => "btn btn-default btn-xs" %></td>
+          <td><%= (link_to '変更', edit_work_path(work), :class => "btn btn-primary btn-xs") if amIowner? %></td>
+          <td width="40px">
+            <% if amIowner? && work.isDeletable? %>
+              <%= link_to '削除', work, method: :delete, data: { confirm: 'この' + work.concateName() + 'は削除可能です。本当に削除しますか?'}, :class => "btn btn-danger btn-xs" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <br/>
+  <% if session[:recommendation] == Recommend::ALPHABETICAL %>
+    <div class="page_index">
+      <table border="1"><tr>
+        <td><%= link_to "0〜", skipread_works_path(:target => "0") %></td>
+        <td><%= link_to "A〜", skipread_works_path(:target => "A") %></td>
+        <td><%= link_to "ア〜", skipread_works_path(:target => "ア") %></td>
+        <td><%= link_to "カ〜", skipread_works_path(:target => "カ") %></td>
+        <td><%= link_to "サ〜", skipread_works_path(:target => "サ") %></td>
+        <td><%= link_to "タ〜", skipread_works_path(:target => "タ") %></td>
+        <td><%= link_to "ナ〜", skipread_works_path(:target => "ナ") %></td>
+        <td><%= link_to "ハ〜", skipread_works_path(:target => "ハ") %></td>
+        <td><%= link_to "マ〜", skipread_works_path(:target => "マ") %></td>
+        <td><%= link_to "ヤ〜", skipread_works_path(:target => "ヤ") %></td>
+        <td><%= link_to "ラ〜", skipread_works_path(:target => "ラ") %></td>
+        <td><%= link_to "ワ〜", skipread_works_path(:target => "ワ") %></td>
+      </tr></table>
+    </div>
+  <% end %>
+  <%= will_paginate @works if @works.present? %>
+</div>
+<div>
+  <%= (link_to '新規', new_work_path, :class => "btn btn-primary") if amIowner? %> 
+</div>
+
+<hr>
+
+<% if @castingWithTempWorks.count > 0 %>
+  <div align="center">
+    <h3> 未登録の作品(通称の昇順)<%= activeFilter.present? ? "——" + activeFilter[0] + "「" + activeFilter[1] + "」で絞り込み中" : "" %></h3>
+    <table border="1" bordercolor="white">
+      <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+        <th width="40px" class="text-center">
+          <%= "Nr" %>
+        </th>
+        <th width="100px" class="text-center">
+          <%= showLabel("aka") %>
+        </th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th width="70px" class="text-center">---</th>
+        <th min-width="70px" class="text-center">
+          <%= "出演者[役名]" %>
+        </th>
+        <th min-width="70px" class="text-center">
+          <%= "登録済み作品" %>
+        </th>
+        <th />    
+        <th />    
+      </tr>
+      <% i = 0 %>
+      <% @castingWithTempWorks.each do |casting| %>
+        <% i += 1 %>    
+        <% theWork = Work.where(:aka => casting.temp_work_name).first %>
+        <%= trOddBGcolor(i)%>
+          <td>
+            <%= i %>
+          </td>
+          <td>
+            <%# <% if casting.actor_id.present? %>
+            <% if theWork.blank? %>
+              <%= link_to casting.temp_work_name, work_handover_path(:work_id => 0, :casting_id => casting.id, 
+                    :name => casting.temp_work_name, :participant_id => @actor2Participant[casting.actor_id][0]), 
+                    method: :GET, data: { confirm: 'この作品を登録しますか?' } %>          
+            <% else %>
+              <%= casting.temp_work_name %>
+            <% end %>
+          </td>
+          <td />
+          <td />
+          <td />
+          <td />
+          <td />
+          <td />
+          <td />
+          <td />
+          <td>
+            <% if theWork.blank? %>
+              <%= showActorNameByCating(casting) %>
+            <% else %>
+              <%= link_to showActorNameByCating(casting), participant_path(:id => @actor2Participant[casting.actor_id][0]), 
+                  method: :GET, data: { confirm: 'この人の出演作品を見直しますか?' } %>
+            <% end %>                
+            <% if casting.getCharacterName().present? %>
+              <%= "[" + casting.getCharacterName() + "]" %>
+            <% end %>
+          </td>
+          <td>
+            <% if theWork.present? %>
+              <%= theWork.concateName()  %>
+            <% end %>
+          </td>
+          <td>
+            <% if amIowner? %> 
+              <% if theWork.present? %>
+                <% alertMessage = "作品からの参照があります。" %>
+              <% else %>        
+                <% alertMessage = "人物からの参照があります。" %>
+              <% end %>        
+              <%= link_to '削除', casting, method: :delete, 
+                    data: { confirm: alertMessage + '削除しますか?'}, :class => "btn btn-danger btn-xs" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  </div>
+<% end %>
+

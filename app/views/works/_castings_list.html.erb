@@ -1,0 +1,16 @@
+  <% if @participantNames.size > 0  %>
+    <ul>
+      <% @participantNames.each do |name, id| %>
+        <li>
+          <% if (id.to_s)[0..0] == "#" %>
+            <% castingId = (id.to_s)[1..(id.size-1)].to_i  %>
+            <%= link_to name, participant_handover_path(:participant_id => 0, :name => name.split(/\[/)[0], :casting_id => castingId, :work_id => @work.id), 
+                method: :GET, data: { confirm: 'この人物を登録しますか?' } %>          
+          <% else %>
+            <%= content_tag(:a, name, :href => participant_path(id)) %> 
+          <% end %>
+        </li>  
+      <% end %>
+    </ul>
+  <% else %>
+  <% end %>

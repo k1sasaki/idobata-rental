@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  kind: MyString
+  name: MyString
+  mail: MyString
+  pincode: MyString
+  recently_use_date: 2020-11-04
+
+two:
+  kind: MyString
+  name: MyString
+  mail: MyString
+  pincode: MyString
+  recently_use_date: 2020-11-04

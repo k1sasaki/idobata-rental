@@ -1,0 +1,9 @@
+    <% if @work.present? %>
+        <%= showQuickLinksTag(@work.aka, @work.original_title, "映画") %>
+    <% elsif @participant.present? %>
+        <%= showQuickLinksTag(@participant.aka) %>
+    <% end %>
+
+    <br/><br/><br/><br/><br/>
+    <%= flashNewLinesTag(10) %>
+    <%= showFlashNiftyWordsTag(@work) if (@work.present? && @participantNames.present?) %>

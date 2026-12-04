@@ -1,0 +1,124 @@
+<h2>人物の照会(<%= showRecommendHeading %>)</h2>
+<div class="par-show-pannel">
+  <nav-left>
+    <%= link_to image_tag("leftInCircle", :class=>"navigator"), participant_prior_path(:participant_id => @participant.id, :direction => "prior") %>
+  </nav-left>
+  <label-aka>
+    <%= content_tag(:div, showLabel("Aka") + ":", :class => "rowlabel") %>
+  </label-aka>
+  <content-aka>
+    <%= content_tag(:div, @participant.aka, :class => "rowcontent-short") %>
+  </content-aka>
+
+  <label-role>
+    <%= content_tag(:div, showLabel("Role"), :class => "rowlabel") %>
+  </label-role>
+  <content-role>
+    <div class="rowcontent-short">
+      <%= render "role_list" %>
+    </div>
+  </content-role>
+  
+  <label-deceased>
+    <%= content_tag(:div, showLabel("Deceased"), :class => "rowlabel") %>
+  </label-deceased>
+  <content-deceased>
+    <%= content_tag(:div, showLikeCheckBox(@participant.deceased), :class => "rowcontent-short") %>    
+  </content-deceased>
+  
+  <reflet>
+    <%= showPartiipantRefletWithLink(@participant.id) %>
+  </reflet>
+
+  <% if @participant.hasDeathday? %>
+    <label-deathday>
+      <%= content_tag(:div, showLabel("death_day"), :class => "rowlabel") %>
+    </label-deathday>
+    <content-deathday>
+      <%= content_tag(:div, showDeathdayWithJ(@participant.death_day_id, @participant.birth_day_id), :class => "rowcontent") %>
+    </content-deathday>
+  <% end %>
+
+  <% if @participant.hasBirthday? %>
+    <label-birthday>
+      <%= content_tag(:div, showLabel("birth_day"), :class => "rowlabel") %>
+    </label-birthday>
+    <content-birthday>
+      <%= content_tag(:div, showBirthdayWithJ(@participant.birth_day_id, @participant.deceased), :class => "rowcontent") %>
+    </content-birthday>
+  <% end %>
+
+  <% if @participant.real_name_id.present? %>
+    <label-realname>
+      <%= content_tag(:div, showLabel("real_name_day"), :class => "rowlabel") %>
+    </label-realname>
+    <content-realname>
+      <%= content_tag(:div, "UNSET", :class => "rowcontent") %>
+    </content-realname>
+  <% end %>
+
+  <% if @participant.business_name_id.present? %>
+    <label-businessname>
+      <%= content_tag(:div, showLabel("business_name_day"), :class => "rowlabel") %>
+    </label-businessname>
+    <content-businessname>
+      <%= content_tag(:div, "UNSET", :class => "rowcontent") %>
+    </content-businessname>
+  <% end %>
+
+  <label-desc>
+    <%= content_tag(:div, showLabel("desc"), :class => "rowlabel") %>
+  </label-desc>
+  <content-desc>
+    <%= content_tag(:div, @participant.desc, :class => "rowcontent-area") %>
+  </content-desc>
+
+  <label-works>
+    <%= content_tag(:div,  "出演作品", :class => "rowlabel") %>
+  </label-works>
+  <content-works>
+    <div class="rowcontent-area-short">
+      <%= render "castings_list" %>
+    </div>
+  </content-works>
+  <content-works-remain>
+    <% if amIowner? %> 
+      <br>
+      <%= link_to '追加', actor_add_path(:actor_id => @participant.actor_id, :participant_id => @participant.id), :class => "btn btn-primary" %><br />
+      <% if @participant.actor_id.present? && @participant.actor_id != 0 %>
+        <%= link_to '変更・取消', edit_actor_path(:id => @participant.actor_id, :participant_id => @participant.id), :class => "btn btn-danger" %>
+      <% end %>
+    <% end %>      
+  </content-works-remain>
+
+  <label-links>
+    <%= content_tag(:div, showLabel("Links"), :class => "rowlabel") %>
+  </label-links>
+  <content-links>
+    <div class="rowcontent-area-short">
+      <%= render "shared/relativelinks_list" %>
+    </div>
+  </content-links>
+  <content-links-remain>
+    <% if amIowner? %>
+      <br>
+      <%= link_to '追加', relativelink_add_path(:relativelink_id => 0, :participant_id => @participant.id), :class => "btn btn-primary" %><br />
+      <% if @relativelinks.present? %>
+        <%= link_to '変更・取消', edit_relativelink_path(:id => 0, :participant_id => @participant.id), :class => "btn btn-danger" %>
+      <% end %>
+    <% end %>
+  </content-links-remain>
+
+  <nav-right>
+    <%= link_to image_tag("rightInCircle", :class=>"navigator"), participant_next_path(:participant_id => @participant.id, :direction => "next") %>  
+  </nav-right>
+</div>
+<div align="center">
+  <% if amIowner? %>
+    <%= link_to '変更', edit_participant_path(@participant), :class => "btn btn-danger" %> 
+    <br>
+    <%= link_to '新規', new_participant_path, :class => "btn btn-primary" %> 
+  <% end %>
+  <%= link_to '一覧', participants_path, :class => "btn btn-default" %>
+</div>
+

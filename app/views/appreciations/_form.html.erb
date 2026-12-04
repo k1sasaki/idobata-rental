@@ -1,0 +1,80 @@
+<h2><%= showWorkNameFullName(@work.id) %></h2>
+
+<%= form_with(model: @appreciation, local: true) do |form| %>
+
+  <div class="app-edit-pannel">
+
+    <label-means>
+      <%= content_tag(:div, showLabel("means"), :class => "rowlabel") %>
+    </label-means>
+    <input-means>
+      <div class="rowinput">
+        <%= form.select :means, options_for_select(Means.options, {:selected => @appreciation.means}) %>
+      </div>
+    </input-means>
+
+    <label-sawday>
+      <%= content_tag(:div, showLabel("saw_day_id"), :class => "rowlabel") %>
+    </label-sawday>
+    <input-sawday>
+      <div class="rowthatday">
+        <% if @sawday.generation.present? %>
+          <%= select_tag("saw_day_year", options_for_select(Global::Years), {:include_blank => true}) %>年
+          <%= select_tag("saw_day_month", options_for_select(Global::Months), {:include_blank => true}) %>月
+          <%= select_tag("saw_day_day", options_for_select(Global::Days), {:include_blank => true}) %>日
+        <% else %> 
+          <%= select_tag("saw_day_year", options_for_select(Global::Years, {:selected => @sawday.year}), {:include_blank => true}) %>年
+          <%= select_tag("saw_day_month", options_for_select(Global::Months, {:selected => @sawday.month}), {:include_blank => true}) %>月
+          <%= select_tag("saw_day_day", options_for_select(Global::Days, {:selected => @sawday.day}), {:include_blank => true}) %>日
+        <% end %> 
+        <br>わかる範囲で・・・または<br>
+        <%= select_tag("saw_day_generation", options_for_select(Global::Gens, {:selected => @sawday.generation}), {:include_blank => true}) %>年代(こちらが優先。はっきりしたら空に)
+      </div>
+    </input-sawday>
+
+    <label-evaluation>
+      <%= content_tag(:div, showLabel("evaluation"), :class => "rowlabel") %>
+    </label-evaluation>
+    <input-evaluation>
+      <div class="rowinput">
+        <% eval = @appreciation.evaluation %>
+        <% if @appreciation.evaluation.blank? %>
+          <% eval = Eval::LIKE %>
+        <% end %>
+        <%= form.select :evaluation, options_for_select(Eval.options, {:selected => eval}) %>
+      </div>
+    </input-evaluation>
+
+    <label-memo>
+      <%= content_tag(:div, showLabel("memo"), :class => "rowlabel") %>
+    </label-memo>
+    <input-memo>
+      <div class="rowarea">
+        <%= form.text_area :memo %>
+        <font size="-1">
+          <% @characters.each do |character| %>
+            <%= "・" %>
+            <% if @appreciation.id.blank? %>
+              <%= character.temp_part_name %>
+            <% else %>
+              <%= link_to character.temp_part_name, character_path(:id => character.id, :work_id => @work.id) %>
+            <% end %>
+            <br />
+          <% end %>
+        </font>
+      </div>
+      <%= "役名をクリックすると「イキなセリフ」を追加変更できます" if @appreciation.id.present? %>
+    </input-memo>
+  </div>
+
+  <div class="actions" align="center" >
+    <%= form.hidden_field :work_id, :value => @work.id %>
+    <%= form.hidden_field :user_id %>
+    <%= hidden_field_tag :saw_day_id, @sawday.id %>
+
+    <%= form.submit "登録・変更", :class => "btn btn-primary" %>
+  </div>
+<% end %>
+<div align="center">
+  <%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %>
+</div>

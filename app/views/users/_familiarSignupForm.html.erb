@@ -1,0 +1,26 @@
+<%# ファミリア(常連さん)として初めて登録するフォーム。
+    一見さんの説明の下に置き、「見るだけ」から「仲間になる」への
+    自然な次の一歩として見せる。 %>
+
+<h4>初めての方はこちら</h4>
+<p>
+  お名前とパスコードを決めれば、鑑賞記録が書けるようになります。
+</p>
+
+<%= form_with(model: User.new, url: users_path, local: true) do |form| %>
+  <div class="field">
+    <%= form.label "おなまえ" %>
+    <%= form.text_field :name %>
+  </div>
+  <div class="field">
+    <%= form.label showLabel("pincode") %>
+    <%= form.text_field :pincode %>
+  </div>
+  <br/>
+  <div class="actions">
+    <%= form.hidden_field :kind, :value => Userkind::FAMILIAR %>
+    <%= form.hidden_field :recently_use_date, :value => Time.now %>
+    <%= form.submit("仲間になる", :class=>"btn-primary") %>
+    <%= hidden_field_tag :work_id, workId %>
+  </div>
+<% end %>

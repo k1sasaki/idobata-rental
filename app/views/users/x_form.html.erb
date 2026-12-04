@@ -1,0 +1,38 @@
+<h2>ユーザ編集</h2>
+<div align="center">
+<%= form_with(model: user, local: true) do |form| %>
+  <table>
+    <tr>
+      <td class="text-right">
+        名前
+      </td>
+      <td>
+        <%= form.text_field :name %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        メールアドレス
+      </td>
+      <td>
+        <%= form.text_field :mail %>
+      </td>
+    </tr>
+    <tr>
+      <td class="text-right">
+        パスワード
+      </td>
+      <td>
+        <%= form.text_field :pincode %>
+      </td>
+    </tr>
+  </table>
+  <div class="actions">
+    <%= form.submit "変更", :class => "btn btn-primary" %>
+    <%= link_to 'キャンセル', users_path, :class => "btn btn-default"  %>
+  </div>
+<% end %>
+</div>
+
+
+

@@ -1,0 +1,41 @@
+<h2>スタッフ(監督・プロデューサー)の追加</h2>
+<h2><%= @work.concateName() %></h2>
+
+<%= form_tag(credit_register_path(:credit_id => 0), :method => 'POST') do %>
+  <%= hidden_field_tag :work_id, @work.id %>
+  <table>
+    <tr>
+      <td class="text-right">人物</td>
+      <td><%= select_tag :participant_id, options_from_collection_for_select(@participantList, :id, :aka) %></td>
+    </tr>
+    <tr>
+      <td class="text-right">役割</td>
+      <td><%= select_tag :role, options_for_select([[Role.label_for(Role::DIRECTOR), Role::DIRECTOR], [Role.label_for(Role::PRODUCER), Role::PRODUCER]]) %></td>
+    </tr>
+  </table>
+  <%= submit_tag "追加", :class => "btn btn-primary btn-sm" %>
+<% end %>
+<br />
+<%= "一覧に人物名が現れないときは、先に人物の新規登録から追加してください。" %>
+<br />
+<br />
+<div align="center"><%= link_to 'キャンセル', work_path(:id => @work.id), :class => "btn btn-default" %></div>
+
+<h4>登録済みスタッフ</h4>
+<div class="confirm-board">
+  <liked>
+    <div class="board-area">
+      <ul>
+        <% @credits.each do |credit| %>
+          <li>
+            <%= Role.label_for(credit.role) %>: <%= credit.participant.aka %>
+            <%= link_to '取消', credit_path(:id => credit.id), method: :delete, data: { confirm: 'このスタッフ登録を取消しますか?' }, :class => "btn btn-danger btn-sm" %>
+          </li>
+        <% end %>
+        <% if @credits.size == 0 %>
+          <%= "(なし)" %>
+        <% end %>
+      </ul>
+    </div>
+  </liked>
+</div>

@@ -1,0 +1,58 @@
+<h2>登場人物・・・登場人物名の辞書順</h2>
+<%= will_paginate @arrayExpandCharacters %>
+
+<table border="1" bordercolor="white">
+  <thead>
+    <tr bgcolor="lightcyan">
+      <th class="text-center" width="300px" >登場人物名</th>
+      <th class="text-center">作品名</th>
+      <th class="text-center">クレジット・オーダ</th>
+      <th class="text-center">配役<br>(未登録)</th>
+      <th class="text-center">登場人物Id</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% i = 0 %>
+    <% k = 0 %>         
+    <% oldCharaName = nil %>         
+    <% oldWorkName = nil %>         
+    <% @arrayExpandCharacters.each do |character| %>
+      <% if character.temp_part_name != oldCharaName %>
+        <% i += 1 %>
+      <% end %>
+      <%= trOddBGcolor(i)%>
+        <td>
+          <% if character.temp_part_name != oldCharaName %>
+            <%= oldCharaName = character.temp_part_name %>
+          <% end %>
+        </td>
+        <td>
+          <% if character.work_id.present? && character.work_id != 0 %>
+            <% workName = character.aka.to_s + " " + character.sub_title.to_s + character.identifier.to_s %>
+            <%= link_to workName, work_path(:id => character.work_id) %>            
+          <% else %>            
+            <%= workName =  character.temp_work_name %>
+          <% end %>            
+          <% if workName != oldWorkName %>
+            <% oldWorkName = workName %>         
+            <% k = 0 %>
+          <% end %>
+        </td>
+        <td class="text-center">
+          <% if character.credit_order.present? %>
+            <%= character.credit_order %>
+            <% k = character.credit_order %>
+          <% else %>
+            <%= "(" + (k += 1).to_s + ")" %>            
+          <% end %>            
+        </td>
+        <td><%= showActorNameBothFromHash(character.actor_id, character.temp_actor_name, @actor2Aka) %></td>
+        <td class="text-center"><%= character.id %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= will_paginate @arrayExpandCharacters %>
+
+<br>

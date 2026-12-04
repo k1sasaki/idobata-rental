@@ -1,0 +1,62 @@
+<%= form_with(model: thatday, local: true) do |form| %>
+  <% if thatday.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(thatday.errors.count, "error") %> prohibited this thatday from being saved:</h2>
+
+      <ul>
+      <% thatday.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :certainly %>
+    <%= form.text_field :certainly %>
+  </div>
+
+  <div class="field">
+    <%= form.label :use %>
+    <%= form.text_field :use %>
+  </div>
+
+  <div class="field">
+    <%= form.label :exact_day %>
+    <%= form.date_select :exact_day %>
+  </div>
+
+  <div class="field">
+    <%= form.label :year %>
+    <%= form.number_field :year %>
+  </div>
+
+  <div class="field">
+    <%= form.label :month %>
+    <%= form.number_field :month %>
+  </div>
+
+  <div class="field">
+    <%= form.label :day %>
+    <%= form.number_field :day %>
+  </div>
+
+  <div class="field">
+    <%= form.label :years_ago %>
+    <%= form.number_field :years_ago %>
+  </div>
+
+  <div class="field">
+    <%= form.label :based_day_id %>
+    <%= form.number_field :based_day_id %>
+  </div>
+
+  <div class="field">
+    <%= form.label :generation %>
+    <%= form.number_field :generation %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

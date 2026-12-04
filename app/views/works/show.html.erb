@@ -1,0 +1,155 @@
+<h2>作品の照会(<%= showRecommendHeading %>)</h2>
+
+<div class="wor-show-pannel">
+  <nav-left>
+    <%= link_to image_tag("leftInCircle", :class=>"navigator"), work_prior_path(:work_id => @work.id, :direction => "prior") %>
+  </nav-left>
+
+  <saw-rec>
+    <%= showAppButton(@work.id) %>
+    <% if amIowner? || amIfamiliar? %>
+      <%= link_to "観た", new_appreciation_path(:work_id => @work.id), :style=> "color:green" %>
+    <% end %>
+    <%= link_to "確認", appreciations_path(:work_id => @work.id), :class=> "btn btn-default btn-xs", :style=> "color:green" %>
+    <% if amIowner? %>
+      <%= showRekButton(@work.id) %>
+      <%= link_to "録画した", new_rekord_path(:work_id => @work.id), :style=> "color:red" %>
+      <%= link_to "確認", rekords_path(:work_id => @work.id), :class=> "btn btn-default btn-xs", :style=> "color:red" %>
+    <% end %>
+  </saw-rec>
+
+  <label-aka>
+    <%= content_tag(:div, showLabel("Aka") + ":", :class => "rowlabel") %>
+  </label-aka>
+  <content-aka>
+    <%= content_tag(:div, @work.aka, :class => "rowcontent-short") %>
+  </content-aka>
+  <label-subtitle>
+    <%= content_tag(:div, showLabel("Sub title") + ":", :class => "rowlabel") %>
+  </label-subtitle>
+  <content-subtitle>
+    <%= content_tag(:div, @work.sub_title, :class => "rowcontent-short") %>
+  </content-subtitle>
+  <label-isjapanese>
+    <%= content_tag(:div, showLabel("Is japanese"), :class => "rowlabel") %>
+  </label-isjapanese>
+  <content-isjapanese>
+    <%= content_tag(:div, showLikeCheckBox(@work.is_japanese), :class => "rowcontent-short") %>
+  </content-isjapanese>
+  <reflet>
+    <%= showWorkRefletWithLink(@work.id) %>
+  </reflet>
+
+  <% if @work.original_title.present? %>
+    <label-orignaltitle>
+      <%= content_tag(:div, showLabel("Original title") + ":", :class => "rowlabel") %>
+    </label-orignaltitle>
+    <content-orignaltitle>
+      <%= content_tag(:div, @work.original_title, :class => "rowcontent") %>
+    </content-orignaltitle>
+  <% end %>
+
+  <% if @work.identifier.present? %>
+    <label-identifier>
+      <%= content_tag(:div, showLabel("Identifier") + ":", :class => "rowlabel") %>
+    </label-identifier>
+    <content-identifier>
+      <%= content_tag(:div, @work.identifier, :class => "rowcontent") %>
+    </content-identifier>
+  <% end %>
+
+  <% if @work.series_name.present? %>
+    <label-series>
+      <%= content_tag(:div, showLabel("series_name") + ":", :class => "rowlabel") %>
+    </label-series>
+    <content-series>
+      <%= content_tag(:div, showSeriesInfoToSearch(@work.series_name, @work.series_serial), :class => "rowcontent") %>
+    </content-series>
+  <% end %>
+
+  <% if @work.hasReleaseday? %>
+    <label-releasedate>
+      <%= content_tag(:div, showLabel("Release date"), :class => "rowlabel") %>
+    </label-releasedate>
+    <content-releasedate>
+      <%= content_tag(:div, showThatdayWithJ(@work.release_date_id), :class => "rowcontent") %>
+    </content-releasedate>
+  <% end %>
+
+  <label-tags>
+    <%= content_tag(:div, showLabel("Tags"), :class => "rowlabel") %>
+  </label-tags>
+  <content-tags>
+    <%= content_tag(:div, @work.tags, :class => "rowcontent-area") %>
+  </content-tags>
+
+  <label-participants>
+    <%= content_tag(:div, showRoleName(Role::PARTICIPANTS), :class => "rowlabel") %>
+  </label-participants>
+  <content-participants>
+    <div class="rowcontent-area-short">
+        <%= render "castings_list" %>
+    </div>
+  </content-participants>
+  <content-participants-remain>
+    <% if amIowner? %>
+      <br>
+      <%= link_to '追加', casting_add_path(:casting_id => 0, :work_id => @work.id), :class => "btn btn-primary" %><br />
+      <% if @participantNames.size > 0 %>
+        <%= link_to '変更・取消', edit_casting_path(:id => 0, :work_id => @work.id), :class => "btn btn-danger" %>
+      <% end %>
+      <%= link_to '取込む', casting_import_path(:casting_id => 0, :work_id => @work.id), :class => "btn btn-info" %><br />
+    <% end %>
+  </content-participants-remain>
+
+  <label-credits>
+    <%= content_tag(:div, "スタッフ", :class => "rowlabel") %>
+  </label-credits>
+  <content-credits>
+    <div class="rowcontent-area-short">
+      <% Credit.where(:work_id => @work.id).each do |credit| %>
+        <%= Role.label_for(credit.role) %>: <%= credit.participant.aka %><br>
+      <% end %>
+    </div>
+  </content-credits>
+  <content-credits-remain>
+    <% if amIowner? %>
+      <br>
+      <%= link_to '追加', credit_add_path(:credit_id => 0, :work_id => @work.id), :class => "btn btn-primary" %>
+    <% end %>
+  </content-credits-remain>
+
+  <label-links>
+    <%= content_tag(:div, showLabel("Links"), :class => "rowlabel") %>
+  </label-links>
+  <content-links>
+    <div class="rowcontent-area-short">
+      <%= render "shared/relativelinks_list" %>
+    </div>
+  </content-links>
+  <content-links-remain>
+    <% if amIowner? %>  
+      <br>
+      <%= link_to '追加', relativelink_add_path(:relativelink_id => 0, :work_id => @work.id), :class => "btn btn-primary" %><br />
+      <% if @relativelinks.present? %>
+        <%= link_to '変更・取消', edit_relativelink_path(:id => 0, :work_id => @work.id), :class => "btn btn-danger" %>
+      <% end %>
+    <% end %>      
+  </content-links-remain>
+
+  <nav-right>
+    <%= link_to image_tag("rightInCircle", :class=>"navigator"), work_next_path(:work_id => @work.id, :direction => "next") %>
+  </nav-right>
+
+
+
+</div>
+
+<div align="center">
+  <% if amIowner? %>  
+    <%= link_to '変更', edit_work_path(:id => @work.id), :class => "btn btn-danger" %> 
+    <br>
+    <%= link_to '新規', new_work_path, :class => "btn btn-primary" %>
+  <% end %>   
+  <%= link_to '一覧', works_path, :class => "btn btn-default" %>
+</div>

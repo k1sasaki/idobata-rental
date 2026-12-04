@@ -1,0 +1,98 @@
+<h2>媒体情報照会</h2>
+<div align="center">
+<table>
+  <tr>
+    <td class="text-right">
+      識別番号
+    </td>
+    <td>
+      <%= @medium.identity_name %>
+    </td>
+  </tr>
+  <tr>
+    <td class="text-right">
+      種類
+    </td>
+    <td>
+      <%= MediumKind.label_for(@medium.medium_kind) %>
+    </td>
+  </tr>
+  <tr>
+    <td class="text-right">
+      タイプ
+    </td>
+    <td>
+      <%= MediumType.label_for(@medium.medium_type) %>
+    </td>
+  </tr>
+  <tr>
+    <td class="text-right">
+      容量
+    </td>
+    <td>
+      <%= @medium.size %>GB
+    </td>
+  </tr>
+  <tr>
+    <td class="text-right">
+      入庫日
+    </td>
+    <td>
+      <% if @medium.bought_day_id.present? && @medium.bought_day_id != 0 %>
+        <%= Thatday.find(@medium.bought_day_id).getThatday() %>
+      <% else %>
+        <%= @medium.created_at.strftime("%Y-%m-%d") %>
+      <% end %>
+    </td>
+  </tr>
+  <tr>
+    <td class="text-right">
+      収納場所
+    </td>
+    <td>
+      <%= @medium.storage_site %>    
+    </td>
+  </tr>
+</table>
+<div align="center">
+  <%= link_to '編集', edit_medium_path(@medium), :class => "btn btn-primary" %>
+  <%= link_to '一覧へ', pointAt_media_path(:medium_id => @medium.id), :class => "btn btn-default"  %>
+</div>
+
+<% if @rekords.size > 0 %>
+  <hr>
+  <h4>記録作品</h4>
+  <table>
+    <tr>
+      <th>
+      </th>
+      <th class="text-center">
+        タイトル
+      </th>
+      <th class="text-center">
+        記録日
+      </th>
+    </tr>
+    <% @rekords.each do |rekord| %>
+      <tr>
+        <td>
+          <%= rekord.position %>
+        </td>
+        <td>
+          <%= link_to Work.find(rekord.work_id).concateName(), work_path(:id => rekord.work_id) %>
+        </td>
+        <td>
+          <% if rekord.rekorded_day_id.present? && rekord.rekorded_day_id != 0 %>
+            <%= Thatday.find(rekord.rekorded_day_id).getThatday() %>
+          <% else %>
+            <%# 移行処置。ないときは更新日を表示する %>
+            <%= rekord.updated_at.strftime("%Y-%m-%d") %>
+          <% end %>
+
+        </td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+</div>
+

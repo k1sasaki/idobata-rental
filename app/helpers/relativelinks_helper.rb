@@ -1,0 +1,2 @@
+module RelativelinksHelper
+end

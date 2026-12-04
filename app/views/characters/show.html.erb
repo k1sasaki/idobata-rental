@@ -1,0 +1,27 @@
+<h2>ナイスなセリフ</h2>
+<div align="center">
+  <h4>
+    <%= @character.temp_part_name %>はこう言いました。
+  </h4>
+  <br>
+</div>
+<%# <%= showEachNiftyWordTag(@character.nifty_words) %>
+<table border="1" bordercolor="white">
+  <tr bgcolor="lightcyan" style="font-size: 0.8em;" >
+    <th />
+    <th class="text-center">作品名</th>
+    <th class="text-center">状況</th>
+    <th class="text-center">セリフ</th>
+    <th colspan="2" />
+  </tr>  
+
+  <%= render :partial => "niftyWordList", locals: {character: @character, locked: false, displacement: ""} %>
+
+</table>
+
+<br>
+
+<div align="center">
+  <%= link_to showLabel('Add'), character_add_word_path(:character_id => @character.id), :class => "btn btn-primary btn-xs" %>
+  <%= link_to '戻る', character_list_words_path(:character_id => 0), :class => "btn btn-default btn-xs" %>
+</div>
